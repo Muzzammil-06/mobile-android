@@ -1,0 +1,20 @@
+﻿{
+    "name":  "reading-journal-mobile",
+    "version":  "0.1.0",
+    "private":  true,
+    "description":  "Reading Journal - Android/iOS wrapper (Capacitor)",
+    "dependencies":  {
+                         "@capacitor/android":  "^9.2.1",
+                         "@capacitor/cli":  "^9.2.1",
+                         "@capacitor/core":  "^9.2.1"
+                     },
+    "devDependencies":  {
+                            "live-server":  "^1.2.2"
+                        },
+    "scripts":  {
+                    "serve":  "live-server www --port=8100 --host=0.0.0.0 --no-browser --wait=150",
+                    "sync":  "cap sync android",
+                    "android":  "cap run android --url=http://10.0.2.2:8100"
+                }
+}
+

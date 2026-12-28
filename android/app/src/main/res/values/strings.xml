@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Reading Journal</string>
+    <string name="title_activity_main">Reading Journal</string>
+    <string name="package_name">com.muzzammil.readingjournal</string>
+    <string name="custom_url_scheme">com.muzzammil.readingjournal</string>
+</resources>
