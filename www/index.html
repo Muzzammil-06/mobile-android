@@ -2,7 +2,26 @@
 <html lang="en" data-theme="light">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#f5f0e7">
+<script>/* MOBILE: flag phone/tablet webviews so mobile-only CSS applies (desktop app unaffected) */if(/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)||window.Capacitor)document.documentElement.classList.add("rj-mobile");</script>
+<script>/* MOBILE icons: tiny inline monochrome SVGs (lighter and more consistent than colour emoji) */
+window.RJM=document.documentElement.classList.contains("rj-mobile");
+(function(){var S=function(d,z){z=z||18;return '<svg class="ic" viewBox="0 0 24 24" width="'+z+'" height="'+z+'" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+d+'</svg>'};
+window.RJI={
+ library:S('<path d="M4 5.5c0-.6.4-1 1-1h5.5c.8 0 1.5.7 1.5 1.5v13c0-.8-.7-1.5-1.5-1.5H5c-.6 0-1-.4-1-1zM20 5.5c0-.6-.4-1-1-1h-5.5c-.8 0-1.5.7-1.5 1.5v13c0-.8.7-1.5 1.5-1.5H19c.6 0 1-.4 1-1z"/>',22),
+ search:S('<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/>',22),
+ review:S('<rect x="5" y="8" width="12" height="12" rx="2"/><path d="M8 5h9a2 2 0 012 2v9"/>',22),
+ speaker:S('<path d="M4 9.5h3.5L12 6v12l-4.5-3.5H4z"/><path d="M15.5 9a4 4 0 010 6M18 6.5a7.5 7.5 0 010 11"/>',16),
+ pencil:S('<path d="M4 20h4L18.5 9.5l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/>',16),
+ trash:S('<path d="M5 7h14M9.5 7V4.5h5V7M7 7l.8 12h8.4L17 7M10 11v5M14 11v5"/>',16),
+ sun:S('<circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6L7 7M17 17l1.4 1.4M18.4 5.6L17 7M7 17l-1.4 1.4"/>',18),
+ off:S('<circle cx="12" cy="12" r="6"/>',18),
+ download:S('<path d="M12 4v11M7.5 10.5L12 15l4.5-4.5M5 19h14"/>',18),
+ file:S('<path d="M7 3.5h7l4 4V20H7z"/><path d="M14 3.5V8h4M10 13h5M10 16h5"/>',20),
+ folder:S('<path d="M3.5 7h6l2 2h9v10h-17z"/>',20),
+ words:S('<path d="M4 6h16M4 12h16M4 18h10"/>',14),
+ more:S('<circle cx="6" cy="12" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="18" cy="12" r="1.2"/>',20)};})();</script>
 <title>Reading Journal — A quieter way to read, notice, and remember</title>
 <link rel="stylesheet" href="fonts/fonts.css">
 <style>
@@ -30,7 +49,7 @@ input,select,textarea{font-family:inherit;color:var(--ink)}
 /* header / drag bar */
 header{height:64px;display:flex;align-items:center;gap:14px;padding:0 10px 0 22px;
   border-bottom:1px solid var(--line);background:var(--header,var(--panel));-webkit-app-region:drag;user-select:none}
-header .logo{width:40px;height:40px;border-radius:11px;background:var(--accent);color:#fff;
+header .logo{width:40px;height:40px;border-radius:11px;background:var(--accent);color:var(--accent-ink);
   display:grid;place-items:center;font-size:20px;flex:none}
 header h1{font-family:"Playfair Display",Georgia,serif;font-size:21px;font-weight:600;line-height:1.1}
 header .tag{font-size:11.5px;color:var(--muted);letter-spacing:.4px}
@@ -38,8 +57,8 @@ header .spacer{flex:1}
 .hbtn{-webkit-app-region:no-drag;display:inline-flex;align-items:center;gap:7px;background:transparent;
   border:1px solid var(--line);border-radius:999px;padding:8px 15px;font-size:13.5px;font-weight:500}
 .hbtn:hover{border-color:var(--accent);color:var(--accent)}
-.hbtn.solid{background:var(--accent);border-color:var(--accent);color:#fff}
-.hbtn.solid:hover{filter:brightness(1.08);color:#fff}
+.hbtn.solid{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.hbtn.solid:hover{filter:brightness(1.08);color:var(--accent-ink)}
 .winbtn{-webkit-app-region:no-drag;width:44px;height:36px;border:none;border-radius:9px;background:transparent;font-size:15px}
 .winbtn:hover{background:var(--panel2)}
 .winbtn.close:hover{background:#b3382c;color:#fff}
@@ -53,7 +72,7 @@ body.focus header .tag{display:none}
 #sidebar{border-right:1px solid var(--line);background:var(--sidebar,var(--panel));padding:20px 16px;overflow-y:auto}
 .side-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
 .side-head h2{font-family:"Playfair Display",Georgia,serif;font-size:19px;font-weight:600}
-.add-book{background:var(--accent);color:#fff;border:none;border-radius:999px;padding:7px 14px;font-size:13px;font-weight:600}
+.add-book{background:var(--accent);color:var(--accent-ink);border:none;border-radius:999px;padding:7px 14px;font-size:13px;font-weight:600}
 .stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:18px}
 .stat{background:var(--panel2);border:1px solid var(--line);border-radius:13px;padding:11px 4px;text-align:center}
 .stat b{display:block;font-family:"Playfair Display",Georgia,serif;font-size:21px}
@@ -90,7 +109,7 @@ body.focus header .tag{display:none}
 #lookup-input{flex:1;background:var(--input);border:1px solid var(--line);border-radius:13px;
   padding:14px 17px;font-size:18px;font-family:"Playfair Display",Georgia,serif;outline:none}
 #lookup-input:focus{border-color:var(--accent)}
-.primary{background:var(--accent);color:#fff;border:none;border-radius:13px;padding:0 26px;font-size:15px;font-weight:600}
+.primary{background:var(--accent);color:var(--accent-ink);border:none;border-radius:13px;padding:0 26px;font-size:15px;font-weight:600}
 .primary:hover{filter:brightness(1.08)}
 .primary:disabled{opacity:.55;cursor:wait}
 #lookup-error{display:none;margin-top:14px;color:#c0452f;font-size:14.5px}
@@ -115,7 +134,7 @@ body.focus header .tag{display:none}
 .r-actions .already{margin-right:auto;color:var(--green);font-size:13.5px;font-weight:600}
 .plain{background:transparent;border:1px solid var(--line);border-radius:11px;padding:11px 18px;font-size:14.5px}
 .plain:hover{border-color:var(--accent)}
-.save{background:var(--accent);color:#fff;border:none;border-radius:11px;padding:12px 22px;font-size:14.5px;font-weight:600}
+.save{background:var(--accent);color:var(--accent-ink);border:none;border-radius:11px;padding:12px 22px;font-size:14.5px;font-weight:600}
 .custom-toggle{margin-top:14px;background:none;border:none;color:var(--accent);font-size:13.5px;text-decoration:underline;padding:0}
 #custom-def{display:none;width:100%;margin-top:10px;background:var(--input);border:1px solid var(--line);
   border-radius:12px;padding:12px 15px;font-size:14.5px;outline:none;resize:vertical;min-height:60px}
@@ -123,7 +142,7 @@ body.focus header .tag{display:none}
 #list-head{display:flex;align-items:center;gap:10px;margin:36px 0 15px;flex-wrap:wrap}
 #list-head h3{font-family:"Playfair Display",Georgia,serif;font-size:24px;font-weight:600;margin-right:auto}
 .chip{background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:8px 15px;font-size:13px;color:var(--muted)}
-.chip.active{background:var(--accent);border-color:var(--accent);color:#fff}
+.chip.active{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
 #saved-search{background:var(--input);border:1px solid var(--line);border-radius:999px;padding:9px 16px;font-size:14px;outline:none;width:185px}
 #sort{background:var(--input);border:1px solid var(--line);border-radius:999px;padding:8px 11px;font-size:13px;outline:none}
 
@@ -143,7 +162,7 @@ body.focus header .tag{display:none}
   padding:8px 11px;border-radius:0 9px 9px 0;line-height:1.5}
 .w-foot{display:flex;align-items:center;gap:7px;margin-top:auto;padding-top:11px;border-top:1px solid var(--line)}
 .learn{border:1px solid var(--line);background:transparent;border-radius:999px;padding:6px 14px;font-size:12.5px;font-weight:600}
-.learn.on{background:var(--green);border-color:var(--green);color:#fff}
+.learn.on{background:var(--green);border-color:var(--green);color:var(--green-ink,#fff)}
 .icon-btn{border:none;background:transparent;font-size:14.5px;padding:5px 7px;border-radius:8px;color:var(--muted)}
 .icon-btn:hover{background:var(--panel2);color:var(--accent)}
 .w-foot .date{margin-left:auto;font-size:11.5px;color:var(--muted)}
@@ -191,7 +210,7 @@ dialog textarea{resize:vertical;min-height:62px}
 .face .definition{font-size:18px}
 .rev-actions{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-top:18px}
 .rev-actions button{border-radius:13px;padding:14px;font-size:15px;font-weight:600;border:1px solid var(--line);background:var(--panel)}
-.rev-actions .know{background:var(--green);border-color:var(--green);color:#fff}
+.rev-actions .know{background:var(--green);border-color:var(--green);color:var(--green-ink,#fff)}
 .rev-done{text-align:center;padding:34px 10px}
 .rev-done .big{font-family:"Playfair Display",Georgia,serif;font-size:32px;margin-bottom:8px}
 .rev-done p{color:var(--muted);line-height:1.6}
@@ -336,7 +355,7 @@ header{background:var(--header,var(--glass-bg));-webkit-border-bottom:1px solid 
 .hbtn{border-color:transparent;background:transparent;transition:background .2s,color .2s,transform .2s var(--ease-cozy),border-color .2s}
 .hbtn:hover{background:color-mix(in srgb,var(--panel2) 78%,transparent);border-color:transparent;color:var(--accent)}
 .hbtn.solid{box-shadow:0 3px 10px color-mix(in srgb,var(--accent) 28%,transparent)}
-.hbtn.solid:hover{background:var(--accent);transform:translateY(-1px);color:#fff}
+.hbtn.solid:hover{background:var(--accent);transform:translateY(-1px);color:var(--accent-ink)}
 #sidebar{background:var(--sidebar,var(--glass-bg));-webkit-border-right:1px solid color-mix(in srgb,var(--line) 55%,transparent)}
 .stats{background:color-mix(in srgb,var(--panel2) 60%,transparent);border-radius:15px;padding:12px 6px;gap:0}
 .stat{background:transparent;border:none;border-radius:0;padding:2px 4px}
@@ -353,7 +372,7 @@ header{background:var(--header,var(--glass-bg));-webkit-border-bottom:1px solid 
 .filter-tabs{position:relative;display:inline-flex;align-items:center;padding:3px;border-radius:999px;background:color-mix(in srgb,var(--panel2) 72%,transparent)}
 .filter-tabs .filter-pill{position:absolute;top:3px;bottom:3px;left:0;border-radius:999px;background:var(--accent);box-shadow:0 2px 8px color-mix(in srgb,var(--accent) 30%,transparent);transition:transform .32s var(--ease-cozy),width .32s var(--ease-cozy);pointer-events:none;z-index:0}
 .filter-tabs .chip{position:relative;z-index:1;border:none;background:transparent;padding:6px 14px;transition:color .25s}
-.filter-tabs .chip.active{background:transparent;color:#fff}
+.filter-tabs .chip.active{background:transparent;color:var(--accent-ink)}
 
 #book-head.switching{animation:headFade .4s var(--ease-cozy)}
 @keyframes headFade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
@@ -480,8 +499,8 @@ body[data-ambiance] .meta-chip,
 body[data-ambiance] .filter-tabs,
 body[data-ambiance] .cat-card{
   background:linear-gradient(135deg,
-    color-mix(in srgb,var(--card,var(--panel)) 30%,transparent),
-    color-mix(in srgb,var(--card,var(--panel)) 14%,transparent)) , var(--g-lo);
+    color-mix(in srgb,var(--card,var(--panel)) var(--g-t1,30%),transparent),
+    color-mix(in srgb,var(--card,var(--panel)) var(--g-t2,14%),transparent)) , var(--g-lo);
   -webkit-backdrop-filter:blur(var(--g-blur)) saturate(150%);
   backdrop-filter:blur(var(--g-blur)) saturate(150%);
   border:1px solid color-mix(in srgb,var(--accent) 16%,var(--g-edge));
@@ -558,6 +577,276 @@ body[data-ambiance] .word-card{
     color-mix(in srgb,var(--card,var(--panel)) 84%,transparent),
     color-mix(in srgb,var(--card,var(--panel)) 72%,transparent));
   -webkit-backdrop-filter:blur(30px) saturate(140%);backdrop-filter:blur(30px) saturate(140%)}
+
+/* ================= MOBILE (Capacitor) v1: library, vocabulary, review =================
+   Everything below applies only when <html class="rj-mobile"> (set at the top of <head>). */
+html.rj-mobile{--safe-t:env(safe-area-inset-top,0px);--safe-b:env(safe-area-inset-bottom,0px);--hdr-h:58px}
+/* desktop-only / out-of-scope controls */
+html.rj-mobile #btn-min,html.rj-mobile #btn-full,html.rj-mobile #btn-close,
+html.rj-mobile #split-btn,html.rj-mobile #focus-btn,html.rj-mobile #update-btn,
+html.rj-mobile #read-btn,html.rj-mobile #catalog-btn,html.rj-mobile #kindle-import-btn,
+html.rj-mobile header .logo,html.rj-mobile header .tag{display:none!important}
+/* layout: one full-width column (the 300px desktop rule was overriding the phone rule) */
+html.rj-mobile #layout{grid-template-columns:minmax(0,1fr)!important;height:calc(100% - var(--hdr-h) - var(--safe-t))!important}
+html.rj-mobile header{height:auto!important;min-height:calc(var(--hdr-h) + var(--safe-t));padding:var(--safe-t) 10px 0 8px!important;gap:4px!important}
+html.rj-mobile header h1{font-size:18px!important;white-space:nowrap}
+html.rj-mobile header .hbtn{padding:8px 10px!important;min-height:40px}
+html.rj-mobile #sidebar{top:calc(var(--hdr-h) + var(--safe-t))!important;padding-bottom:calc(25px + var(--safe-b))!important}
+html.rj-mobile body.drawer-open #drawer-backdrop{inset:calc(var(--hdr-h) + var(--safe-t)) 0 0 0!important}
+html.rj-mobile #main{padding:14px 12px calc(60px + var(--safe-b))!important;overflow-x:hidden}
+html.rj-mobile body[data-ambiance] #sidebar{background:var(--sidebar,var(--panel))!important;-webkit-backdrop-filter:none;backdrop-filter:none}
+html.rj-mobile #layout{z-index:auto!important}  /* lets the drawer sit above its dimmed backdrop */
+html.rj-mobile #overflow-panel{right:0;max-width:calc(100vw - 20px)}
+/* book header tablet: stack on a narrow screen */
+html.rj-mobile body #book-head{padding:16px!important;gap:10px 12px!important;border-radius:20px!important}
+html.rj-mobile #book-head h2{font-size:26px!important}
+html.rj-mobile #book-head .genre{margin-left:0!important}
+html.rj-mobile .card-panel{padding:16px!important;margin-top:18px!important}
+html.rj-mobile #lookup-row{flex-direction:column}
+html.rj-mobile #lookup-row .primary{min-height:46px;width:100%}
+html.rj-mobile #lookup-row .lookup-wrap,html.rj-mobile #lookup-input{width:100%;flex:none}
+html.rj-mobile #list-head{gap:8px;margin-top:26px}
+html.rj-mobile #list-head h3{flex-basis:100%}
+html.rj-mobile #saved-search{flex:1 1 100%;width:auto}
+html.rj-mobile #words{grid-template-columns:minmax(0,1fr)}
+/* touch targets */
+html.rj-mobile .chip,html.rj-mobile .plain,html.rj-mobile .learn,html.rj-mobile .icon-btn,html.rj-mobile .speak{min-height:40px}
+html.rj-mobile dialog{max-width:calc(100vw - 24px);max-height:calc(100vh - 24px - var(--safe-t))}
+/* lighter effects on phones */
+html.rj-mobile{--g-blur:4px}
+
+/* ---- Ambiance: make Off / Calm / Immersive clearly different ----
+   Calm = quiet: frostier glass, soft glow, few petals.  Immersive = vivid: clear glass, strong glow, full petals. */
+body[data-ambiance="calm"]{--g-t1:46%;--g-t2:28%;--g-blur:11px}
+body[data-ambiance="immersive"]{--g-t1:22%;--g-t2:6%;--g-blur:5px}
+html body[data-ambiance="calm"]{background:
+  radial-gradient(52vmax 42vmax at 8% 4%,color-mix(in srgb,var(--live-a,var(--accent)) 22%,transparent),transparent 70%),
+  radial-gradient(48vmax 40vmax at 96% 92%,color-mix(in srgb,var(--live-b,var(--accent)) 18%,transparent),transparent 70%),
+  var(--bg)}
+html body[data-ambiance="immersive"]{background:
+  radial-gradient(60vmax 50vmax at 8% 4%,color-mix(in srgb,var(--live-a,var(--accent)) 62%,transparent),transparent 72%),
+  radial-gradient(56vmax 46vmax at 96% 92%,color-mix(in srgb,var(--live-b,var(--accent)) 56%,transparent),transparent 72%),
+  radial-gradient(34vmax 30vmax at 62% 38%,color-mix(in srgb,var(--accent) 22%,transparent),transparent 70%),
+  var(--bg)}
+body[data-ambiance="calm"] #live-bg{opacity:.4}
+body[data-ambiance="calm"] #live-canvas{opacity:.22}
+body[data-ambiance="immersive"] #live-bg{opacity:1}
+body[data-ambiance="immersive"] #live-canvas{opacity:1}
+body.reader-open{background:var(--bg)!important}
+
+/* ---- Phone performance mode: keep the glass look, drop the costly blur ----
+   Blur only on three big surfaces (top bar, book header, search panel). Everything else is a flat tint. */
+html.rj-mobile body[data-ambiance="calm"]{--g-blur:6px}
+html.rj-mobile body[data-ambiance="immersive"]{--g-blur:4px}
+html.rj-mobile body[data-ambiance] .word-card,
+html.rj-mobile body[data-ambiance] .book,
+html.rj-mobile body[data-ambiance] .stats,
+html.rj-mobile body[data-ambiance] .meta-chip,
+html.rj-mobile body[data-ambiance] .filter-tabs,
+html.rj-mobile body[data-ambiance] .cat-card,
+html.rj-mobile body[data-ambiance] .plain,html.rj-mobile body[data-ambiance] .chip,
+html.rj-mobile body[data-ambiance] .speak,html.rj-mobile body[data-ambiance] .learn,
+html.rj-mobile body[data-ambiance] #catalog-btn,html.rj-mobile body[data-ambiance] #saved-search,
+html.rj-mobile body[data-ambiance] #sort,html.rj-mobile body[data-ambiance] #lookup-input,
+html.rj-mobile body[data-ambiance] .export-opt,html.rj-mobile body[data-ambiance] .preset,
+html.rj-mobile body[data-ambiance] .hbtn{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+html.rj-mobile body[data-ambiance] .word-card{background:color-mix(in srgb,var(--card,var(--panel)) 90%,transparent);box-shadow:inset 0 1px 0 var(--g-hi),0 4px 14px rgba(40,25,15,.08);animation:none!important}
+html.rj-mobile body[data-ambiance] .book,html.rj-mobile body[data-ambiance] .stats{background:color-mix(in srgb,var(--card,var(--panel)) 72%,transparent)}
+html.rj-mobile .word-card,html.rj-mobile .book{transition:none}
+html.rj-mobile #words.stagger-in .word-card{animation:none}
+html.rj-mobile dialog{-webkit-backdrop-filter:none;backdrop-filter:none;background:var(--card,var(--panel))}
+html.rj-mobile dialog::backdrop{-webkit-backdrop-filter:none;backdrop-filter:none}
+html.rj-mobile body[data-ambiance="calm"] #live-bg::before,html.rj-mobile body[data-ambiance="calm"] #live-bg::after{animation:none}
+
+/* ================= Phone: still Calm + cheap glass (no blur, no motion) =================
+   Modes on phones: Off (flat theme) and Calm (slightly darker theme + one still soft glow). */
+html.rj-mobile #live-bg,html.rj-mobile #live-canvas,html.rj-mobile body::after{display:none!important}
+html.rj-mobile body[data-ambiance]{--glass-dk:color-mix(in srgb,var(--card,var(--panel)) 91%,#000)}
+html.rj-mobile body[data-ambiance="off"]{--glass-dk:var(--card,var(--panel));background:var(--bg)}
+html.rj-mobile body[data-ambiance="calm"]{background:
+  linear-gradient(rgba(38,24,12,.045),rgba(38,24,12,.045)),
+  radial-gradient(85vmax 62vmax at 4% 2%,color-mix(in srgb,var(--live-a,#f4d58f) 48%,transparent),transparent 74%),
+  radial-gradient(80vmax 60vmax at 98% 98%,color-mix(in srgb,var(--live-b,#eab866) 44%,transparent),transparent 74%),
+  radial-gradient(60vmax 44vmax at 94% 46%,color-mix(in srgb,var(--accent) 18%,transparent),transparent 72%),
+  var(--bg)}
+html.rj-mobile body.reader-open{background:var(--bg)!important}
+/* no blur anywhere on phones: glass = tinted gradient + bright top edge + soft border */
+html.rj-mobile header,html.rj-mobile #book-head,html.rj-mobile .card-panel,html.rj-mobile #overflow-panel,
+html.rj-mobile #aa-pop,html.rj-mobile #reader-def,html.rj-mobile #ac-list{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+html.rj-mobile body[data-ambiance] header{background:color-mix(in srgb,var(--header,var(--glass-dk)) 88%,transparent)}
+html.rj-mobile body[data-ambiance] #book-head,html.rj-mobile body[data-ambiance] .card-panel{
+  background:linear-gradient(135deg,color-mix(in srgb,var(--glass-dk) 72%,transparent),color-mix(in srgb,var(--glass-dk) 50%,transparent))}
+html.rj-mobile body[data-ambiance] .word-card{background:color-mix(in srgb,var(--glass-dk) 90%,transparent)}
+html.rj-mobile body[data-ambiance] .book,html.rj-mobile body[data-ambiance] .stats{background:color-mix(in srgb,var(--glass-dk) 74%,transparent)}
+html.rj-mobile #overflow-panel,html.rj-mobile dialog{background:var(--glass-dk)!important}
+
+/* ---- Phone glass v2: translucent fills + soft edges instead of hard borders (no blur) ---- */
+html.rj-mobile body[data-ambiance]{--edge-soft:color-mix(in srgb,var(--line) 32%,transparent)}
+html.rj-mobile body[data-ambiance] #book-head,html.rj-mobile body[data-ambiance] .card-panel,
+html.rj-mobile body[data-ambiance] .word-card,html.rj-mobile body[data-ambiance] .book,
+html.rj-mobile body[data-ambiance] .stats,html.rj-mobile body[data-ambiance] .meta-chip,
+html.rj-mobile body[data-ambiance] .filter-tabs,html.rj-mobile body[data-ambiance] .plain,
+html.rj-mobile body[data-ambiance] .chip,html.rj-mobile body[data-ambiance] .speak,
+html.rj-mobile body[data-ambiance] .learn:not(.on),html.rj-mobile body[data-ambiance] #saved-search,
+html.rj-mobile body[data-ambiance] #sort,html.rj-mobile body[data-ambiance] #lookup-input{border-color:var(--edge-soft)}
+/* small controls: readable translucent fill (their blur is gone) */
+html.rj-mobile body[data-ambiance] .plain,html.rj-mobile body[data-ambiance] .speak,
+html.rj-mobile body[data-ambiance] .learn:not(.on),html.rj-mobile body[data-ambiance] #saved-search,
+html.rj-mobile body[data-ambiance] #sort,html.rj-mobile body[data-ambiance] #lookup-input,
+html.rj-mobile body[data-ambiance] .filter-tabs{background-color:color-mix(in srgb,var(--glass-dk) 62%,transparent)}
+html.rj-mobile body[data-ambiance] .meta-chip{background:color-mix(in srgb,var(--glass-dk) 55%,transparent)}
+
+/* ================= Add / edit book dialog ================= */
+#book-dialog .ico{vertical-align:-3px;margin-right:5px}
+#book-dialog details.more-opts{margin-top:16px;border-top:1px solid var(--edge-soft,var(--line));padding-top:4px}
+#book-dialog details.more-opts>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;
+  padding:12px 2px 6px;font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+#book-dialog details.more-opts>summary::-webkit-details-marker{display:none}
+#book-dialog details.more-opts>summary::after{content:"";width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);margin-right:4px;transition:transform .2s}
+#book-dialog details.more-opts[open]>summary::after{transform:rotate(-135deg)}
+.section-color-row{flex-wrap:nowrap;white-space:nowrap}
+.section-color-row .state:empty{display:none}
+.section-color-row .state{min-width:0}
+.section-color-row .reset{visibility:hidden;padding:5px 10px;font-size:12px;min-height:0}
+.section-color-row.is-set .reset{visibility:visible}
+#book-swatches{display:grid;grid-template-columns:repeat(8,1fr);gap:6px}
+#book-swatches .swatch{width:100%;max-width:34px;height:auto;aspect-ratio:1}
+.preset{border:1.5px solid color-mix(in srgb,var(--line) 45%,transparent)}
+.preset.sel{border-color:var(--accent)}
+.preset .sw-ico{flex:none;color:var(--accent)}
+#book-dialog .d-actions{position:sticky;bottom:-26px;z-index:3;margin:18px -26px -26px;padding:12px 26px 16px;
+  background:var(--card,var(--panel));border-top:1px solid color-mix(in srgb,var(--line) 40%,transparent)}
+html.rj-mobile dialog{margin:auto;width:min(460px,calc(100vw - 24px));padding:calc(20px + var(--safe-t,0px)) 20px 20px;max-height:calc(100dvh - 24px - var(--safe-t,0px))}
+html.rj-mobile #book-dialog .d-actions{bottom:-20px;margin:18px -20px -20px;padding:12px 20px calc(14px + var(--safe-b,0px))}
+
+/* ================= Phone: compact top, floating bottom bar, icons, polish ================= */
+html.rj-mobile{--hdr-h:50px}
+html.rj-mobile body{font-size:15px}
+html.rj-mobile{--muted:color-mix(in srgb,var(--ink) 72%,var(--bg))}   /* slightly stronger secondary text */
+html.rj-mobile .ic{vertical-align:-3px;flex:none}
+html.rj-mobile *{scrollbar-width:none}
+html.rj-mobile ::-webkit-scrollbar{display:none}
+/* header: just the title, ambiance and the more-menu (Library / Search / Review live in the bottom bar) */
+html.rj-mobile #menu-btn{display:inline-flex!important}
+html.rj-mobile #review-btn{display:inline-flex!important;padding:8px 10px!important}
+html.rj-mobile header{padding-left:16px!important}
+html.rj-mobile header .lbl{display:none}
+html.rj-mobile #overflow-panel .lbl{display:inline}
+html.rj-mobile #ambiance-btn{padding:8px 10px!important;min-width:40px;justify-content:center;gap:5px}
+html.rj-mobile body[data-ambiance="calm"] #ambiance-btn .lbl{display:inline;font-size:12.5px}
+html.rj-mobile #overflow-btn{padding:8px!important;min-width:40px}
+/* book header tablet: compact */
+html.rj-mobile #book-cover .cover{width:52px;height:76px}
+html.rj-mobile body #book-head{padding:12px 14px!important;gap:6px 12px!important}
+html.rj-mobile #book-head h2{font-size:23px!important;line-height:1.1}
+html.rj-mobile #book-head .by{font-size:14px;padding-bottom:2px!important}
+html.rj-mobile #book-head .genre{font-size:10.5px;padding:0!important}
+html.rj-mobile #book-head .plain{min-height:36px;padding:6px 12px;font-size:13px}
+html.rj-mobile #book-progress .track{height:6px}
+html.rj-mobile .meta-chips{margin-top:2px}
+html.rj-mobile .meta-chip{font-size:12px;padding:4px 10px}
+html.rj-mobile .card-panel .sub{margin-bottom:10px}
+html.rj-mobile #main{padding-bottom:calc(28px + var(--safe-b,0px))!important}
+/* floating bottom pill bar: one small element, flat 92% fill, no blur */
+#bottom-bar{display:none}
+html.rj-mobile #bottom-bar{display:none!important;position:fixed;z-index:40;left:50%;transform:translateX(-50%);
+  bottom:calc(12px + var(--safe-b,0px));width:min(340px,calc(100vw - 40px));height:58px;padding:6px;gap:4px;
+  border-radius:999px;background:color-mix(in srgb,var(--glass-dk,var(--panel)) 97%,transparent);
+  border:1px solid color-mix(in srgb,var(--line) 40%,transparent);
+  box-shadow:inset 0 1px 0 var(--g-hi,rgba(255,255,255,.5)),0 8px 22px rgba(30,20,10,.16)}
+html.rj-mobile #bottom-bar button{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+  background:transparent;border:none;border-radius:999px;color:var(--muted);font-size:11px;font-weight:600;letter-spacing:.02em;min-height:0;padding:0}
+html.rj-mobile #bottom-bar button:active{background:color-mix(in srgb,var(--accent) 14%,transparent);color:var(--accent);transform:none}
+html.rj-mobile body.reader-open #bottom-bar,html.rj-mobile body.drawer-open #bottom-bar{display:none}
+html.rj-mobile .word-card .speak,html.rj-mobile .word-card .icon-btn{display:inline-flex;align-items:center;justify-content:center;min-width:36px}
+
+/* ================= Phone: lighter borders, cheaper cards ================= */
+html.rj-mobile{--edge-soft:color-mix(in srgb,var(--line) 14%,transparent)}
+html.rj-mobile .book,html.rj-mobile .card-panel,html.rj-mobile .word-card,html.rj-mobile #book-head,
+html.rj-mobile .stat,html.rj-mobile .meta-chip,html.rj-mobile .filter-tabs,html.rj-mobile .filter-tabs button,
+html.rj-mobile .plain,html.rj-mobile .speak,html.rj-mobile .learn:not(.on),html.rj-mobile #saved-search,
+html.rj-mobile #sort,html.rj-mobile #lookup-input,html.rj-mobile .hbtn,html.rj-mobile .preset,
+html.rj-mobile body[data-ambiance] .word-card,html.rj-mobile body[data-ambiance] .card-panel,
+html.rj-mobile body[data-ambiance] #book-head{border-color:color-mix(in srgb,var(--line) 14%,transparent)!important}
+html.rj-mobile .word-card{content-visibility:auto;contain-intrinsic-size:auto 190px}
+html.rj-mobile body[data-ambiance] .word-card{box-shadow:inset 0 1px 0 var(--g-hi),0 2px 6px rgba(40,25,15,.06)!important}
+html.rj-mobile #book-dialog .d-actions{border-top-color:color-mix(in srgb,var(--line) 18%,transparent)}
+
+/* ================= Phone themes: Normal and Calm palettes =================
+   Surface = cards and light popups, Elevated = chips, tags and inset areas (and popups in Midnight).
+   The palette colours already carry the Normal/Calm difference, so nothing is darkened on top of them. */
+html.rj-mobile[data-pal]{--pop:var(--card,var(--panel));--inset:var(--panel2)}
+html.rj-mobile[data-pal="midnight"]{--pop:var(--card,var(--panel2));--inset:var(--panel);--green:#9eb58b;--green-ink:#242731;
+  --g-hi:rgba(255,255,255,.06);--g-lo:transparent;--g-edge:rgba(255,255,255,.08);--g-shadow:0 8px 24px rgba(0,0,0,.25);color-scheme:dark}
+html.rj-mobile[data-pal] body[data-ambiance]{--glass-dk:var(--card,var(--panel));--edge-soft:var(--line)}
+html.rj-mobile[data-pal] body[data-ambiance="calm"]:not(.reader-open){background:
+  radial-gradient(85vmax 62vmax at 4% 2%,color-mix(in srgb,var(--panel) 90%,transparent),transparent 74%),
+  radial-gradient(80vmax 60vmax at 98% 98%,color-mix(in srgb,var(--panel2) 75%,transparent),transparent 74%),
+  var(--bg)}
+html.rj-mobile[data-pal] body[data-ambiance] header{background:var(--header,var(--panel));border-bottom-color:var(--line)}
+html.rj-mobile[data-pal] body[data-ambiance] #book-head,html.rj-mobile[data-pal] body[data-ambiance] .card-panel,
+html.rj-mobile[data-pal] body[data-ambiance] .word-card,html.rj-mobile[data-pal] body[data-ambiance] .book:not(.active),
+html.rj-mobile[data-pal] body[data-ambiance] .stats{background:var(--card,var(--panel))}
+html.rj-mobile[data-pal] body[data-ambiance] .meta-chip,html.rj-mobile[data-pal] body[data-ambiance] .badge,
+html.rj-mobile[data-pal] body[data-ambiance] .filter-tabs,html.rj-mobile[data-pal] body[data-ambiance] .plain,
+html.rj-mobile[data-pal] body[data-ambiance] .speak,html.rj-mobile[data-pal] body[data-ambiance] .learn:not(.on),
+html.rj-mobile[data-pal] body[data-ambiance] .context{background:var(--panel2)}
+html.rj-mobile[data-pal] body[data-ambiance] #saved-search,html.rj-mobile[data-pal] body[data-ambiance] #sort,
+html.rj-mobile[data-pal] body[data-ambiance] #lookup-input{background-color:color-mix(in srgb,var(--panel2) 50%,var(--input))}
+/* accent text on a chip or quote box: nudged towards the text colour so it stays readable there */
+html.rj-mobile[data-pal] .badge,html.rj-mobile[data-pal] .context-label,html.rj-mobile[data-pal] .context .pg,
+html.rj-mobile[data-pal] .context .q-more{color:color-mix(in srgb,var(--accent) 78%,var(--ink))}
+html.rj-mobile[data-pal] #overflow-panel,html.rj-mobile[data-pal] dialog{background:var(--pop)!important}
+html.rj-mobile[data-pal] body[data-ambiance] #reader-def,html.rj-mobile[data-pal] body[data-ambiance] #aa-pop,
+html.rj-mobile[data-pal] body[data-ambiance] #ac-list,html.rj-mobile[data-pal] #book-dialog .d-actions{background:var(--pop)}
+html.rj-mobile[data-pal] body[data-ambiance] dialog .plain,html.rj-mobile[data-pal] body[data-ambiance] dialog .preset,
+html.rj-mobile[data-pal] body[data-ambiance] dialog .context,html.rj-mobile[data-pal] body[data-ambiance] dialog .line-card,
+html.rj-mobile[data-pal] body[data-ambiance] #reader-def .plain,html.rj-mobile[data-pal] body[data-ambiance] #reader-def .speak{background:var(--inset)}
+html.rj-mobile[data-pal] .book,html.rj-mobile[data-pal] .card-panel,html.rj-mobile[data-pal] .meta-chip,
+html.rj-mobile[data-pal] .filter-tabs,html.rj-mobile[data-pal] .plain,html.rj-mobile[data-pal] .speak,
+html.rj-mobile[data-pal] .learn:not(.on),html.rj-mobile[data-pal] #saved-search,html.rj-mobile[data-pal] #sort,
+html.rj-mobile[data-pal] #lookup-input,html.rj-mobile[data-pal] dialog,
+html.rj-mobile[data-pal] body[data-ambiance] .word-card:not(.learned),html.rj-mobile[data-pal] body[data-ambiance] .card-panel,
+html.rj-mobile[data-pal] body[data-ambiance] #book-head{border-color:var(--line)!important}
+html.rj-mobile[data-pal] .book.active,html.rj-mobile[data-pal] .preset.sel{border-color:var(--accent)!important}
+html.rj-mobile[data-pal] body[data-ambiance] .meta-chip,html.rj-mobile[data-pal] body[data-ambiance] .filter-tabs{box-shadow:none}
+html.rj-mobile[data-pal] ::placeholder{color:var(--muted);opacity:1}
+/* sort arrow drawn in the theme's own accent */
+html.rj-mobile[data-pal] body[data-ambiance] #sort{
+  background-image:linear-gradient(45deg,transparent 50%,var(--accent) 50%),linear-gradient(135deg,var(--accent) 50%,transparent 50%);
+  background-size:6px 6px,6px 6px;background-position:right 20px center,right 14px center;background-repeat:no-repeat}
+/* the closed library drawer must not cast its shadow onto the page */
+html.rj-mobile[data-pal] body:not(.drawer-open) #sidebar{box-shadow:none}
+
+/* ================= Reader page colours =================
+   The reader has its own four pages and ignores the book's theme and Normal/Calm.
+   Every colour the reader uses is set here, so nothing leaks in from the app. */
+#reader[data-page="white"],.page-pick[data-page="white"]{--bg:#ffffff;--panel:#ffffff;--panel2:#f0f0f0;--ink:#1a1a1a;--muted:#5c5c5c;--accent:#1a1a1a;--accent-ink:#ffffff;--line:#d9d9d9;--green:#4d6a3f}
+#reader[data-page="cream"],.page-pick[data-page="cream"]{--bg:#f4f0e4;--panel:#fbf8f1;--panel2:#e9e4d4;--ink:#44362c;--muted:#746256;--accent:#a85634;--accent-ink:#fcfaf6;--line:#d7cfba;--green:#4f6541}
+#reader[data-page="sepia"],.page-pick[data-page="sepia"]{--bg:#e8dcc6;--panel:#f1e7d6;--panel2:#decfb5;--ink:#4b3526;--muted:#6c5343;--accent:#974b1c;--accent-ink:#fcfaf6;--line:#caba9d;--green:#4b5f3c}
+#reader[data-page="night"],.page-pick[data-page="night"]{--bg:#181c2d;--panel:#1e2336;--panel2:#282e42;--ink:#c8c2b6;--muted:#9c9daa;--accent:#bca776;--accent-ink:#181c2d;--line:#343b50;--green:#9eb58b}
+#reader[data-page]{--input:var(--panel);--card:var(--panel);--header:var(--panel);--pop:var(--panel);--inset:var(--panel2);
+  --glass-dk:var(--panel);--edge-soft:var(--line);--g-hi:transparent;--g-lo:transparent;--g-edge:var(--line);--green-ink:var(--accent-ink);
+  color:var(--ink);color-scheme:light}
+#reader[data-page="night"]{--pop:var(--panel2);--inset:var(--panel);color-scheme:dark}
+#reader[data-page] #aa-pop,#reader[data-page] #reader-def{background:var(--pop);border-color:var(--line)}
+#reader[data-page] #reader-bar{background:var(--header)}
+#reader[data-page] #reader-def .plain,#reader[data-page] #reader-def .speak{background:var(--inset);border-color:var(--line)!important}
+#aa-pop .page-row{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}
+.page-pick{display:flex;flex-direction:column;align-items:center;gap:5px;padding:0;border:0;background:none;font:inherit}
+.page-pick .pg-sw{width:100%;height:48px;display:grid;place-items:center;border-radius:12px;background:var(--bg);color:var(--ink);border:1px solid var(--line);font:600 17px Georgia,serif}
+.page-pick .pg-name{font-size:12.5px}
+.page-pick[aria-pressed="true"] .pg-sw{outline:2px solid var(--page-ring);outline-offset:2px}
+.page-pick[aria-pressed="true"] .pg-name{font-weight:700}
+.page-pick[aria-pressed="true"] .pg-name::before{content:"\2713\00a0"}
+#reader[data-page]{--page-ring:var(--accent)}
+#toc-drawer:not(.open),#toast:not(.show){box-shadow:none!important}
+#reader[data-page] .badge,#reader[data-page] .context-label{color:color-mix(in srgb,var(--accent) 78%,var(--ink))}
+@media (prefers-reduced-motion:no-preference){
+  #reader.open{animation:reader-in .25s ease-out}
+  #reader,#reader-bar,#reader-foot{transition:background-color .2s}
+}
+@keyframes reader-in{from{opacity:0}}
 </style>
 </head>
 <body data-ambiance="calm">
@@ -673,37 +962,40 @@ body[data-ambiance] .word-card{
   <div class="sub">Start a new collection for the words it teaches you.</div>
   <label>Title</label><input type="text" id="book-title" placeholder="e.g. Pride and Prejudice">
   <label>Author</label><input type="text" id="book-author" placeholder="e.g. Jane Austen">
-  <label>Genre</label><input type="text" id="book-genre" placeholder="e.g. Classic romance">
   <div class="cover-row" style="margin-top:10px">
-    <button type="button" class="plain" id="book-lookup-btn">&#128269; Look up this book online</button>
+    <button type="button" class="plain" id="book-lookup-btn"><svg class="ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg> Look up this book online</button>
   </div>
   <div id="book-lookup-status"></div>
   <div id="book-lookup-results"></div>
-  <label>Summary (optional, for the auto theme)</label>
-  <textarea id="book-summary" rows="3" placeholder="Filled automatically by lookup, or type your own"></textarea>
-  <label>Book theme</label><div class="theme-presets" id="book-themes"></div>
-  <label>Custom accent colour (optional)</label>
-  <div class="cover-row"><input type="color" id="book-accent" value="#c15c3d">
-    <button type="button" class="plain" id="book-accent-clear">Use theme accent</button></div>
-  <label>Section colours (optional)</label>
-  <div class="sub">Pick a colour for any section, or leave it on &ldquo;Use theme&rdquo; to follow the book theme above.</div>
-  <div id="book-section-colors"></div>
   <label>Book file (EPUB)</label>
   <div class="cover-row"><button type="button" class="plain" id="book-epub-btn">Import EPUB file</button>
   <span id="book-epub-status" class="sub"></span></div>
   <input type="file" id="book-epub-file" accept=".epub" hidden>
-  <label>Cover</label>
-  <div class="cover-row"><div id="book-cover-preview"></div>
-    <div class="acts">
-      <button type="button" class="plain" id="book-cover-btn">Upload cover image</button>
-      <button type="button" class="plain" id="book-cover-remove">Remove cover</button>
-    </div></div>
-  <input type="file" id="book-cover-file" accept="image/*" hidden>
   <div class="two-col">
     <div><label>Current page</label><input type="number" id="book-current-page" min="0" placeholder="0"></div>
     <div><label>Total pages</label><input type="number" id="book-total-pages" min="0" placeholder="e.g. 468"></div>
   </div>
-  <label>Colour</label><div class="swatches" id="book-swatches"></div>
+  <details class="more-opts" id="book-more">
+    <summary>Appearance &amp; theme</summary>
+    <label>Genre</label><input type="text" id="book-genre" placeholder="e.g. Classic romance">
+    <label>Summary (optional, for the auto theme)</label>
+    <textarea id="book-summary" rows="3" placeholder="Filled automatically by lookup, or type your own"></textarea>
+    <label>Book theme</label><div class="theme-presets" id="book-themes"></div>
+    <label>Custom accent colour (optional)</label>
+    <div class="cover-row"><input type="color" id="book-accent" value="#c15c3d">
+      <button type="button" class="plain" id="book-accent-clear">Use theme accent</button></div>
+    <label>Section colours (optional)</label>
+    <div class="sub">Pick a colour for any section, or leave it to follow the book theme above.</div>
+    <div id="book-section-colors"></div>
+    <label>Cover</label>
+    <div class="cover-row"><div id="book-cover-preview"></div>
+      <div class="acts">
+        <button type="button" class="plain" id="book-cover-btn">Upload cover image</button>
+        <button type="button" class="plain" id="book-cover-remove">Remove cover</button>
+      </div></div>
+    <input type="file" id="book-cover-file" accept="image/*" hidden>
+    <label>Spine / dot colour</label><div class="swatches" id="book-swatches"></div>
+  </details>
   <div class="d-actions">
     <button class="plain" data-close>Cancel</button>
     <button class="save" id="book-save">Add book</button>
@@ -776,6 +1068,8 @@ body[data-ambiance] .word-card{
 var Neutralino=function(e){"use strict";function t(e,t){return window.addEventListener(e,t),Promise.resolve({success:!0,message:"Event listener added"})}function n(e,t){const n=new CustomEvent(e,{detail:t});return window.dispatchEvent(n),Promise.resolve({success:!0,message:"Message dispatched"})}function r(e){const t=window.atob(e),n=t.length,r=new Uint8Array(n);for(let e=0;e<n;e++)r[e]=t.charCodeAt(e);return r.buffer}function o(e){let t=new Uint8Array(e),n="";for(let e of t)n+=String.fromCharCode(e);return window.btoa(n)}function i(e){const t=[];for(const n of e){const e=Array.isArray(n)?n:[n];for(const n of e){const e=n instanceof HTMLElement?n:document.getElementById(n);e&&t.push(e)}}return t}let a;const s={},c=[],u={};function d(){window.NL_TOKEN&&sessionStorage.setItem("NL_TOKEN",window.NL_TOKEN);const e=m().split(".")[1],o=window.NL_GINJECTED||window.NL_CINJECTED?"127.0.0.1":window.location.hostname;a=new WebSocket(`ws://${o}:${window.NL_PORT}?connectToken=${e}`),function(){if(t("ready",async()=>{if(await f(c),!window.NL_EXTENABLED)return;let e=await l("extensions.getStats");for(let t of e.connected)n("extensionReady",t)}),t("extClientConnect",e=>{n("extensionReady",e.detail)}),!window.NL_EXTENABLED)return;t("extensionReady",async e=>{e.detail in u&&(await f(u[e.detail]),delete u[e.detail])})}(),a.addEventListener("message",e=>{const t=JSON.parse(e.data);t.id&&t.id in s?(t.data?.error?(s[t.id].reject(t.data.error),"NE_RT_INVTOKN"==t.data.error.code&&(a.close(),g("NE_RT_INVTOKN","Neutralinojs application cannot execute native methods since <code>NL_TOKEN</code> is invalid."))):t.data?.success&&s[t.id].resolve(t.data.hasOwnProperty("returnValue")?t.data.returnValue:t.data),delete s[t.id]):t.event&&("openedFile"==t.event&&"dataBinary"==t?.data?.action&&(t.data.data=r(t.data.data)),n(t.event,t.data))}),a.addEventListener("open",async e=>{n("ready")}),a.addEventListener("close",async e=>{n("serverOffline",{code:"NE_CL_NSEROFF",message:"Neutralino server is offline. Try restarting the application"})}),a.addEventListener("error",async e=>{g("NE_CL_IVCTOKN","Neutralinojs application cannot connect with the framework core using <code>NL_TOKEN</code>.")})}function l(e,t){return new Promise((n,r)=>{if(a?.readyState!=WebSocket.OPEN)return o={method:e,data:t,resolve:n,reject:r},void c.push(o);var o;const i="10000000-1000-4000-8000-100000000000".replace(/[018]/g,e=>(e^crypto.getRandomValues(new Uint8Array(1))[0]&15>>e/4).toString(16)),u=m();s[i]={resolve:n,reject:r},a.send(JSON.stringify({id:i,method:e,data:t,accessToken:u}))})}async function f(e){for(;e.length>0;){const t=e.shift();try{const e=await l(t.method,t.data);t.resolve(e)}catch(e){t.reject(e)}}}function g(e,t){document.body.replaceChildren();const n=document.createElement("div");n.innerHTML=`<code>${e}</code>: ${t}`,document.body.appendChild(n)}function m(){return window.NL_TOKEN||sessionStorage.getItem("NL_TOKEN")||""}function p(e,t){return l("filesystem.writeBinaryFile",{path:e,data:o(t)})}var w={__proto__:null,access:function(e,t){return l("filesystem.access",{path:e,mode:t})},appendBinaryFile:function(e,t){return l("filesystem.appendBinaryFile",{path:e,data:o(t)})},appendFile:function(e,t){return l("filesystem.appendFile",{path:e,data:t})},chmod:function(e,t){return l("filesystem.chmod",{path:e,mode:t})},chown:function(e,t,n){return l("filesystem.chown",{path:e,uid:t,gid:n})},copy:function(e,t,n){return l("filesystem.copy",{source:e,destination:t,...n})},createDirectory:function(e){return l("filesystem.createDirectory",{path:e})},createWatcher:function(e){return l("filesystem.createWatcher",{path:e})},getAbsolutePath:function(e){return l("filesystem.getAbsolutePath",{path:e})},getJoinedPath:function(...e){return l("filesystem.getJoinedPath",{paths:e})},getNormalizedPath:function(e){return l("filesystem.getNormalizedPath",{path:e})},getOpenedFileInfo:function(e){return l("filesystem.getOpenedFileInfo",{id:e})},getOpenedFiles:function(){return l("filesystem.getOpenedFiles")},getPathParts:function(e){return l("filesystem.getPathParts",{path:e})},getPermissions:function(e){return l("filesystem.getPermissions",{path:e})},getRelativePath:function(e,t){return l("filesystem.getRelativePath",{path:e,base:t})},getStats:function(e){return l("filesystem.getStats",{path:e})},getUnnormalizedPath:function(e){return l("filesystem.getUnnormalizedPath",{path:e})},getWatchers:function(){return l("filesystem.getWatchers")},move:function(e,t){return l("filesystem.move",{source:e,destination:t})},openFile:function(e){return l("filesystem.openFile",{path:e})},readBinaryFile:function(e,t){return new Promise((n,o)=>{l("filesystem.readBinaryFile",{path:e,...t}).then(e=>{n(r(e))}).catch(e=>{o(e)})})},readDirectory:function(e,t){return l("filesystem.readDirectory",{path:e,...t})},readFile:function(e,t){return l("filesystem.readFile",{path:e,...t})},remove:function(e){return l("filesystem.remove",{path:e})},removeWatcher:function(e){return l("filesystem.removeWatcher",{id:e})},setPermissions:function(e,t,n){return l("filesystem.setPermissions",{path:e,...t,mode:n})},updateOpenedFile:function(e,t,n){return l("filesystem.updateOpenedFile",{id:e,event:t,data:n})},writeBinaryFile:p,writeFile:function(e,t){return l("filesystem.writeFile",{path:e,data:t})}};function h(e,t){return l("os.execCommand",{command:e,...t})}var y={__proto__:null,execCommand:h,getEnv:function(e){return l("os.getEnv",{key:e})},getEnvs:function(){return l("os.getEnvs")},getLocaleInfo:function(){return l("os.getLocaleInfo")},getPath:function(e){return l("os.getPath",{name:e})},getSpawnedProcesses:function(){return l("os.getSpawnedProcesses")},open:function(e){return l("os.open",{url:e})},setEnv:function(e,t){return l("os.setEnv",{key:e,value:t})},setTray:function(e){return l("os.setTray",e)},showFolderDialog:function(e,t){return l("os.showFolderDialog",{title:e,...t})},showMessageBox:function(e,t,n,r){return l("os.showMessageBox",{title:e,content:t,choice:n,icon:r})},showNotification:function(e,t,n){return l("os.showNotification",{title:e,content:t,icon:n})},showOpenDialog:function(e,t){return l("os.showOpenDialog",{title:e,...t})},showSaveDialog:function(e,t){return l("os.showSaveDialog",{title:e,...t})},spawnProcess:function(e,t){return l("os.spawnProcess",{command:e,...t})},trashItem:function(e){return l("os.trashItem",{path:e})},updateSpawnedProcess:function(e,t,n){return l("os.updateSpawnedProcess",{id:e,event:t,data:n})}};var _={__proto__:null,getArch:function(){return l("computer.getArch")},getCPUInfo:function(){return l("computer.getCPUInfo")},getDisks:function(){return l("computer.getDisks")},getDisplays:function(){return l("computer.getDisplays")},getGPUs:function(){return l("computer.getGPUs")},getHostname:function(){return l("computer.getHostname")},getKernelInfo:function(){return l("computer.getKernelInfo")},getMachineId:function(){return l("computer.getMachineId")},getMemoryInfo:function(){return l("computer.getMemoryInfo")},getMousePosition:function(){return l("computer.getMousePosition")},getNetworkInterfaces:function(){return l("computer.getNetworkInterfaces")},getOSInfo:function(){return l("computer.getOSInfo")},sendKey:function(e,t){return l("computer.sendKey",{key:e,state:t})},setMouseGrabbing:function(e){return l("computer.setMouseGrabbing",{grabbing:e})},setMousePosition:function(e,t){return l("computer.setMousePosition",{x:e,y:t})}};var v={__proto__:null,clear:function(){return l("storage.clear")},getData:function(e){return l("storage.getData",{key:e})},getKeys:function(){return l("storage.getKeys")},removeData:function(e){return l("storage.removeData",{key:e})},setData:function(e,t){return l("storage.setData",{key:e,data:t})}};function E(e,t){return l("debug.log",{message:e,type:t})}var N={__proto__:null,log:E};function P(e){return l("app.exit",{code:e})}var b={__proto__:null,broadcast:function(e,t){return l("app.broadcast",{event:e,data:t})},exit:P,getConfig:function(){return l("app.getConfig")},getProcessId:function(){return l("app.getProcessId")},killProcess:function(){return l("app.killProcess")},readProcessInput:function(e){return l("app.readProcessInput",{readAll:e})},restartProcess:function(e){return new Promise(async t=>{let n=window.NL_ARGS.reduce((e,t)=>(t.includes(" ")&&(t=`"${t}"`),e+=" "+t),"");e?.args&&(n+=" "+e.args),await h(n,{background:!0}),P(),t()})},writeProcessError:function(e){return l("app.writeProcessError",{data:e})},writeProcessOutput:function(e){return l("app.writeProcessOutput",{data:e})}};const D=new Set,T=new Map,O=new Map;function M(e=0,t=0){return l("window.beginDrag",{screenX:e,screenY:t})}function S(){return l("window.getSize")}var L={__proto__:null,beginDrag:M,center:function(){return l("window.center")},create:function(e,t){return new Promise((n,r)=>{function o(e){return"string"!=typeof e||(e=e.trim()).includes(" ")&&(e=`"${e}"`),e}t={...t,useSavedState:!1};let i=window.NL_ARGS.reduce((e,t,n)=>((t.includes("--path=")||t.includes("--debug-mode")||t.includes("--load-dir-res")||0==n)&&(e+=" "+o(t)),e),"");i+=" --url="+o(e);for(let e in t){if("processArgs"==e)continue;i+=` --window${"-"+e.replace(/([a-z])([A-Z])/g,"$1-$2").toLowerCase()}=${o(t[e])}`}t&&t.processArgs&&(i+=" "+t.processArgs),h(i,{background:!0}).then(e=>{n(e)}).catch(e=>{r(e)})})},exitFullScreen:function(){return l("window.exitFullScreen")},focus:function(){return l("window.focus")},getPosition:function(){return l("window.getPosition")},getSize:S,getTitle:function(){return l("window.getTitle")},hide:function(){return l("window.hide")},isFullScreen:function(){return l("window.isFullScreen")},isMaximized:function(){return l("window.isMaximized")},isMinimized:function(){return l("window.isMinimized")},isVisible:function(){return l("window.isVisible")},maximize:function(){return l("window.maximize")},minimize:function(){return l("window.minimize")},move:function(e,t){return l("window.move",{x:e,y:t})},print:function(){return l("window.print")},setAlwaysOnTop:function(e){return l("window.setAlwaysOnTop",{onTop:e})},setBorderless:function(e){return l("window.setBorderless",{borderless:e})},setDraggableRegion:function(e,t){return new Promise((n,r)=>{const o=e instanceof HTMLElement?e:document.getElementById(e);if(!o)return r({code:"NE_WD_DOMNOTF",message:"Unable to find DOM element"});if(D.has(o))return r({code:"NE_WD_ALRDREL",message:"This DOM element is already an active draggable region"});if(t?.exclude?.length){const e=new Set;for(const n of t.exclude){const t=n instanceof HTMLElement?n:document.getElementById(n);t&&e.add(t)}e.size&&T.set(o,e)}const a=(s=o,async function(e){if(0!==e.button)return;const t=T.get(s);if(t)for(const n of t)if(n.contains(e.target))return;await M(e.screenX,e.screenY),e.preventDefault()});var s;o.addEventListener("pointerdown",a),D.add(o),O.set(o,a);n({success:!0,message:"Draggable region was activated",exclusions:{add(...e){if(!D.has(o))throw{code:"NE_WD_NOTDRRE",message:"DOM element is no longer an active draggable region. You likely called unsetDraggableRegion on this element too early!"};let t=T.get(o);t||(t=new Set,T.set(o,t));const n=i(e);for(const e of n)t.add(e)},remove(...e){if(!D.has(o))throw{code:"NE_WD_NOTDRRE",message:"DOM element is no longer an active draggable region. You likely called unsetDraggableRegion on this element too early!"};const t=T.get(o);if(!t)return;const n=i(e);for(const e of n)t.delete(e)},removeAll(){if(!D.has(o))throw{code:"NE_WD_NOTDRRE",message:"DOM element is no longer an active draggable region. You likely called unsetDraggableRegion on this element too early!"};T.delete(o)}}})})},setFullScreen:function(){return l("window.setFullScreen")},setIcon:function(e){return l("window.setIcon",{icon:e})},setMainMenu:function(e){return l("window.setMainMenu",e)},setSize:function(e){return new Promise(async(t,n)=>{let r=await S();l("window.setSize",e={...r,...e}).then(e=>{t(e)}).catch(e=>{n(e)})})},setTitle:function(e){return l("window.setTitle",{title:e})},show:function(){return l("window.show")},snapshot:function(e){return l("window.snapshot",{path:e})},unmaximize:function(){return l("window.unmaximize")},unminimize:function(){return l("window.unminimize")},unsetDraggableRegion:function(e){return new Promise((t,n)=>{const r=e instanceof HTMLElement?e:document.getElementById(e);if(!r)return n({code:"NE_WD_DOMNOTF",message:"Unable to find DOM element"});if(!D.has(r))return n({code:"NE_WD_NOTDRRE",message:"DOM element is not an active draggable region"});const o=O.get(r);o&&(r.removeEventListener("pointerdown",o),O.delete(r)),D.delete(r),T.delete(r),t({success:!0,message:"Draggable region was deactivated"})})}};var I={__proto__:null,broadcast:function(e,t){return l("events.broadcast",{event:e,data:t})},dispatch:n,off:function(e,t){return window.removeEventListener(e,t),Promise.resolve({success:!0,message:"Event listener removed"})},on:t};function F(){return l("extensions.getStats")}var x={__proto__:null,broadcast:function(e,t){return l("extensions.broadcast",{event:e,data:t})},dispatch:function(e,t,n){return new Promise(async(r,o)=>{const i=await F();if(i.loaded.includes(e))if(i.connected.includes(e))try{r(await l("extensions.dispatch",{extensionId:e,event:t,data:n}))}catch(e){o(e)}else!function(e,t){e in u?u[e].push(t):u[e]=[t]}(e,{method:"extensions.dispatch",data:{extensionId:e,event:t,data:n},resolve:r,reject:o});else o({code:"NE_EX_EXTNOTL",message:`${e} is not loaded`})})},getStats:F};let A=null;var R={__proto__:null,checkForUpdates:function(e){return new Promise(async(t,n)=>{if(!e)return n({code:"NE_RT_NATRTER",message:"Missing require parameter: url"});try{const r=await fetch(e);A=JSON.parse(await r.text()),!function(e){return!!(e.applicationId&&e.applicationId==window.NL_APPID&&e.version&&e.resourcesURL)}(A)?n({code:"NE_UP_CUPDMER",message:"Invalid update manifest or mismatching applicationId"}):t(A)}catch(e){n({code:"NE_UP_CUPDERR",message:"Unable to fetch update manifest"})}})},install:function(){return new Promise(async(e,t)=>{if(!A)return t({code:"NE_UP_UPDNOUF",message:"No update manifest loaded. Make sure that updater.checkForUpdates() is called before install()."});try{const t=await fetch(A.resourcesURL),n=await t.arrayBuffer();await p(window.NL_PATH+"/resources.neu",n),e({success:!0,message:"Update installed. Restart the process to see updates"})}catch(e){t({code:"NE_UP_UPDINER",message:"Update installation error"})}})}};var C={__proto__:null,clear:function(){return l("clipboard.clear")},getFormat:function(){return l("clipboard.getFormat")},readHTML:function(){return l("clipboard.readHTML")},readImage:function(e=""){return new Promise((t,n)=>{l("clipboard.readImage").then(n=>{if(n){const r=window.atob(n.data);let o,i,a,s=32==n.bpp?4:3;switch(e.toLowerCase()){case"rgb":o=n.width*n.height*3,i=[0,1,2];break;case"rgba":o=n.width*n.height*4,i=[0,1,2,3];break;case"argb":o=n.width*n.height*4,i=[3,0,1,2];break;case"bgra":o=n.width*n.height*4,i=[2,1,0,3];break;default:o=r.length,a=new Uint8Array(o);for(let e=0;e<o;e++)a[e]=r.charCodeAt(e);return n.data=a,void t(n)}a=new Uint8Array(o);let c,u,d,l,f,g=255==new Uint8Array(new Uint32Array([255]).buffer)[0],m=[],p=0;for(let e=0;e<r.length;e+=s)c=r.charCodeAt(e),u=r.charCodeAt(e+1),d=r.charCodeAt(e+2),l=4==s?r.charCodeAt(e+3):255,f=g?(l<<24|d<<16|u<<8|c)>>>0:(c<<24|u<<16|d<<8|l)>>>0,m=[f>>n.redShift&255,f>>n.greenShift&255,f>>n.blueShift&255,f>>n.alphaShift&255],i.forEach((e,t)=>{a[t+p]=m[e]}),p+=i.length;n.data=a}t(n)}).catch(e=>{n(e)})})},readText:function(){return l("clipboard.readText")},writeHTML:function(e){return l("clipboard.writeHTML",{data:e})},writeImage:function(e){const t={...e};return e?.data&&(t.data=o(e.data)),l("clipboard.writeImage",t)},writeText:function(e){return l("clipboard.writeText",{data:e})}};var U={__proto__:null,extractDirectory:function(e,t){return l("resources.extractDirectory",{path:e,destination:t})},extractFile:function(e,t){return l("resources.extractFile",{path:e,destination:t})},getFiles:function(){return l("resources.getFiles")},getStats:function(e){return l("resources.getStats",{path:e})},readBinaryFile:function(e){return new Promise((t,n)=>{l("resources.readBinaryFile",{path:e}).then(e=>{t(r(e))}).catch(e=>{n(e)})})},readFile:function(e){return l("resources.readFile",{path:e})}};var k={__proto__:null,getMounts:function(){return l("server.getMounts")},mount:function(e,t){return l("server.mount",{path:e,target:t})},unmount:function(e){return l("server.unmount",{path:e})}};function z(e,t,n){return l("net.request",{url:e,method:t=(t||"GET").toUpperCase(),...n})}var B={__proto__:null,delete:function(e,t){return z(e,"DELETE",t)},get:function(e,t){return z(e,"GET",t)},head:function(e,t){return z(e,"HEAD",t)},options:function(e,t){return z(e,"OPTIONS",t)},patch:function(e,t){return z(e,"PATCH",t)},post:function(e,t){return z(e,"POST",t)},put:function(e,t){return z(e,"PUT",t)},request:z};var H={__proto__:null,getMethods:function(){return l("custom.getMethods")}};let K=!1;return e.app=b,e.clipboard=C,e.computer=_,e.custom=H,e.debug=N,e.events=I,e.extensions=x,e.filesystem=w,e.init=function(e={}){if(e={exportCustomMethods:!0,...e},!K){if(d(),window.NL_ARGS.find(e=>"--neu-dev-auto-reload"==e)&&t("neuDev_reloadApp",async()=>{await E("Reloading the application..."),location.reload()}),e.exportCustomMethods&&window.NL_CMETHODS&&window.NL_CMETHODS.length>0)for(const e of window.NL_CMETHODS)Neutralino.custom[e]=(...t)=>{let n={};for(const[e,r]of t.entries())n="object"!=typeof r||Array.isArray(r)||null==r?{...n,["arg"+e]:r}:{...n,...r};return l("custom."+e,n)};window.NL_CVERSION="6.11.0",window.NL_CCOMMIT="425c526c318342e0e5d0f17caceef2a53049eda4",K=!0}},e.net=B,e.os=y,e.resources=U,e.server=k,e.storage=v,e.updater=R,e.window=L,e}({});
 
 </script>
+<script>/* MOBILE: no desktop shell here. Drop the bundled Neutralino client so the app uses local storage (otherwise boot waits forever and the page stays locked). */if(document.documentElement.classList.contains("rj-mobile")){try{window.Neutralino=undefined;}catch(e){}}</script>
+<script src="mobile-storage.js"></script>
 <script>
 "use strict";
 /* When this page arrives via auto-update it runs in a srcdoc frame, so the
@@ -830,14 +1124,47 @@ const THEMES = ["light","sepia","dark"];
 const BOOK_THEMES = {
   "auto":{ name:"Auto (from book)", vars:{} },
   "":            { name:"Follow app",    vars:{} },
-  "warm-cream":  { name:"Warm Cream",    vars:{"--bg":"#faf7f1","--panel":"#ffffff","--panel2":"#f3ede1","--line":"#e7dfd0","--accent":"#c15c3d","--input":"#ffffff"} },
-  "sepia-library":{ name:"Sepia Library",vars:{"--bg":"#f1e6cf","--panel":"#f8efdb","--panel2":"#ecdfc2","--line":"#ddcdaa","--accent":"#a85b32","--input":"#fbf4e2"} },
-  "midnight":    { name:"Midnight",      vars:{"--bg":"#14161f","--panel":"#1e212e","--panel2":"#262b3a","--ink":"#ece9e2","--muted":"#9aa0b4","--line":"#343a4d","--accent":"#c9a24b","--input":"#14161f"} },
-  "forest":      { name:"Forest",        vars:{"--bg":"#eef2ea","--panel":"#fbfdf8","--panel2":"#e2ead9","--line":"#ccd8bf","--accent":"#4e6e5d","--input":"#ffffff"} },
-  "rose":        { name:"Rose",          vars:{"--bg":"#faf1f2","--panel":"#fffafa","--panel2":"#f5e2e4","--line":"#e8ccd0","--accent":"#a14a5e","--input":"#ffffff"} },
-  "slate":       { name:"Slate",         vars:{"--bg":"#eef1f4","--panel":"#ffffff","--panel2":"#e1e7ed","--line":"#cbd5df","--accent":"#46586e","--input":"#ffffff"} }
+  "warm-cream":{ name:"Warm Cream" },
+  "sepia-library":{ name:"Sepia Library" },
+  "midnight":{ name:"Midnight" },
+  "forest":{ name:"Forest" },
+  "rose":{ name:"Rose" },
+  "slate":{ name:"Slate" }
 };
-const BOOK_THEME_VARS = ["--bg","--panel","--panel2","--ink","--muted","--line","--accent","--input"];
+/* Each theme has a Normal and a Calm version (Calm = tinted page, closer surfaces, faint borders).
+   Order: background, surface, elevated, primary text, secondary text, accent, border, button text. */
+const PALETTE_VARS = ["--bg","--panel","--panel2","--ink","--muted","--accent","--line","--accent-ink"];
+const PALETTES = {
+  "warm-cream":{ normal:"#f4f0e4 #fbf8f1 #e9e4d4 #44362c #746256 #a85634 #d7cfba #fcfaf6",
+    calm:"#ede6d3 #f3edde #e3dbc6 #4a3b31 #6e5c50 #895b45 #e1d9c4 #fcfaf6" },
+  "sepia-library":{ normal:"#e8dcc6 #f1e7d6 #decfb5 #4b3526 #6c5343 #974b1c #caba9d #fcfaf6",
+    calm:"#dbccb1 #e2d4bc #d2c1a5 #4c3627 #644b3b #774d2c #cfbfa2 #fcfaf6" },
+  "midnight":{ normal:"#242731 #2e313d #3a3e4c #e1dcd1 #a9aab4 #d0ae5b #494e5d #242731",
+    calm:"#181c2d #1e2336 #282e42 #c8c2b6 #9c9daa #bca776 #2c3245 #181c2d" },
+  "forest":{ normal:"#e8f1ea #f3f9f4 #d7e5d9 #2d3e30 #57675a #377858 #bfd2c2 #f7fbf8",
+    calm:"#d6e4d8 #e0ebe1 #c9dacc #324435 #4f6052 #4b6a55 #c7d7c9 #f7fbf8" },
+  "rose":{ normal:"#f5ebed #fbf4f5 #eedbde #493237 #755b61 #a34f6b #e1c6cb #fef8f9",
+    calm:"#ecdadd #f1e3e5 #e4ced2 #4e373c #6e545a #835361 #e1ccd0 #fef8f9" },
+  "slate":{ normal:"#eaeff4 #f4f7fa #d9e2eb #2e3a49 #576574 #436d9a #c4cfdc #f7fafe",
+    calm:"#d7e0eb #e0e8f0 #cbd6e2 #32404f #4e5c6d #4d647c #c8d3e0 #f7fafe" }
+};
+/* "Follow app" is a choice, not a palette: it uses the theme that matches the app's own setting. */
+const APP_PALETTE = { light:"warm-cream", sepia:"sepia-library", dark:"midnight" };
+function paletteKey(theme){ return PALETTES[theme] ? theme : APP_PALETTE[document.documentElement.dataset.theme] || "warm-cream"; }
+function paletteVars(theme,mode){
+  const key = paletteKey(theme), c = PALETTES[key][mode === "off" ? "normal" : "calm"].split(" ");
+  const vars = Object.fromEntries(PALETTE_VARS.map((v,i) => [v,c[i]]));
+  vars["--input"] = vars["--panel"];
+  return vars;
+}
+/* Button text for a colour the reader picked: the lighter or darker option, whichever reads better. */
+function readableOn(hex){
+  const h = hex.length === 4 ? hex.replace(/[0-9a-f]/gi,"$&$&") : hex;
+  const [r,g,b] = [1,3,5].map(i => parseInt(h.slice(i,i+2),16)/255).map(v => v <= .04045 ? v/12.92 : ((v+.055)/1.055)**2.4);
+  const l = .2126*r + .7152*g + .0722*b;
+  return 1.03/(l+.05) >= (l+.05)/.065 ? "#fcfaf6" : "#211f24";
+}
+const BOOK_THEME_VARS = ["--bg","--panel","--panel2","--ink","--muted","--line","--accent","--accent-ink","--input"];
 /* Optional per-section colours, layered over the preset + custom accent.
    A section left unset keeps the preset/base theme colour: sidebar, header
    and cards fall back to --panel in CSS, background to the preset --bg. */
@@ -925,7 +1252,7 @@ function autoThemeFor(book){
     live:[`hsl(${hue} 55% 85%)`,`hsl(${(hue+40)%360} 55% 90%)`]};
 }
 
-const AMBIANCE_MODES=["off","calm","immersive"];
+const AMBIANCE_MODES=document.documentElement.classList.contains("rj-mobile")?["off","calm"]:["off","calm","immersive"];
 const PRESET_AMBIANCE={"warm-cream":{motif:"dust",live:["#f2dac4","#e9cfb1"]},"sepia-library":{motif:"dust",live:["#e6cda0","#d4b582"]},"midnight":{motif:"stars",live:["#2d365c","#3f2e52"]},"forest":{motif:"leaves",live:["#c7dab0","#e2ebcf"]},"rose":{motif:"petals",live:["#f1c9d0","#f7dfd8"]},"slate":{motif:"rain",live:["#bfced9","#dfe7ed"]}};
 const BASE_APP_AMBIANCE={light:{motif:"dust",live:["#f0dcc7","#e6d1bc"],accent:"#c15c3d"},sepia:{motif:"dust",live:["#e5caa0","#d9bb88"],accent:"#a85b32"},dark:{motif:"stars",live:["#3f2e24","#2c2420"],accent:"#d97a52"}};
 const reducedMotionMQ=window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -933,13 +1260,14 @@ let liveAnim=null,currentMotifKey="",spriteCache={color:"",canvas:null};
 const pointer={tx:.5,ty:.5,x:.5,y:.5};
 window.addEventListener("pointermove",e=>{pointer.tx=e.clientX/Math.max(1,innerWidth);pointer.ty=e.clientY/Math.max(1,innerHeight)},{passive:true});
 function currentAmbiance(){const a=(typeof state!=="undefined"&&state.ambiance)||localStorage.getItem("rjAmbiance");return AMBIANCE_MODES.includes(a)?a:"calm"}
-function applyAmbiance(mode){const m=AMBIANCE_MODES.includes(mode)?mode:"calm";document.body.dataset.ambiance=m;const btn=document.getElementById("ambiance-btn");if(btn){const label=m[0].toUpperCase()+m.slice(1);const icon=m==="immersive"?"&#10024;":m==="calm"?"&#9728;":"&#9675;";btn.innerHTML=`${icon} <span class="lbl">${label}</span>`}}
+function applyAmbiance(mode){const m=AMBIANCE_MODES.includes(mode)?mode:"calm";document.body.dataset.ambiance=m;const btn=document.getElementById("ambiance-btn");if(btn){const label=m[0].toUpperCase()+m.slice(1);const icon=RJM?(m==="off"?RJI.off:RJI.sun):(m==="immersive"?"&#10024;":m==="calm"?"&#9728;":"&#9675;");btn.innerHTML=`${icon} <span class="lbl">${label}</span>`}}
 function makeGlowSprite(color){if(spriteCache.color===color&&spriteCache.canvas)return spriteCache.canvas;const s=64,c=document.createElement("canvas");c.width=s;c.height=s;const g=c.getContext("2d");const grad=g.createRadialGradient(s/2,s/2,0,s/2,s/2,s/2);grad.addColorStop(0,"rgba(255,255,255,1)");grad.addColorStop(.32,"rgba(255,255,255,.48)");grad.addColorStop(1,"rgba(255,255,255,0)");g.fillStyle=grad;g.fillRect(0,0,s,s);g.globalCompositeOperation="source-in";g.fillStyle=color;g.fillRect(0,0,s,s);spriteCache={color,canvas:c};return c}
 function stopMotif(){if(liveAnim){cancelAnimationFrame(liveAnim);liveAnim=null}currentMotifKey="";const cv=document.getElementById("live-canvas");if(cv){const ctx=cv.getContext("2d");if(ctx)ctx.clearRect(0,0,cv.width,cv.height)}}
-function sizeLiveCanvas(cv){const dpr=Math.min(window.devicePixelRatio||1,2);cv.width=Math.round(innerWidth*dpr);cv.height=Math.round(innerHeight*dpr);cv.style.width=innerWidth+"px";cv.style.height=innerHeight+"px";const ctx=cv.getContext("2d");ctx.setTransform(dpr,0,0,dpr,0,0);return ctx}
+function sizeLiveCanvas(cv){const dpr=Math.min(window.devicePixelRatio||1,document.documentElement.classList.contains("rj-mobile")?1.25:2);cv.width=Math.round(innerWidth*dpr);cv.height=Math.round(innerHeight*dpr);cv.style.width=innerWidth+"px";cv.style.height=innerHeight+"px";const ctx=cv.getContext("2d");ctx.setTransform(dpr,0,0,dpr,0,0);return ctx}
 window.addEventListener("resize",()=>{const cv=document.getElementById("live-canvas");if(cv&&liveAnim)sizeLiveCanvas(cv);if(typeof syncFilterPill==="function")syncFilterPill()});
 document.addEventListener("visibilitychange",()=>{if(document.hidden&&liveAnim){cancelAnimationFrame(liveAnim);liveAnim=null;currentMotifKey=""}else if(!document.hidden&&!document.body.classList.contains("reader-open")&&typeof activeBook==="function")applyBookTheme(activeBook())});
 function startMotif(motif,accent,mode){
+ if(document.documentElement.classList.contains("rj-mobile")){stopMotif();return}
  const cv=document.getElementById("live-canvas");if(!cv)return;
  if(mode==="off"||reducedMotionMQ.matches||document.body.classList.contains("reader-open")||document.hidden){stopMotif();return}
  const key=`${motif}|${accent}|${mode}`;if(key===currentMotifKey&&liveAnim)return;
@@ -947,11 +1275,12 @@ function startMotif(motif,accent,mode){
  const ctx=sizeLiveCanvas(cv),sprite=makeGlowSprite(accent),immersive=mode==="immersive";
  const speedScale=immersive?1:.55,alphaScale=immersive?1:.62;
  const counts={stars:immersive?88:42,sparkles:immersive?74:36,petals:immersive?28:12,leaves:immersive?22:10,rain:immersive?44:18,waves:immersive?4:3,embers:immersive?38:16,dust:immersive?36:16};
- const N=counts[motif]||20,W=()=>innerWidth,H=()=>innerHeight;
+ const N=Math.max(6,Math.round((counts[motif]||20)*(document.documentElement.classList.contains("rj-mobile")?.5:1))),MOB=(document.documentElement.classList.contains("rj-mobile")),W=()=>innerWidth,H=()=>innerHeight;
  const P=Array.from({length:N},(_,i)=>{const depth=.35+Math.random()*.65;return{x:Math.random()*W(),y:Math.random()*H(),depth,s:(.65+Math.random()*1.35)*(.6+depth*.65),ph:Math.random()*Math.PI*2,sp:(.18+Math.random()*.42)*depth*speedScale,band:i/Math.max(1,N-1)}});
- const ripples=[];let lastT=performance.now();const t0=lastT;
+ const ripples=[];let lastT=performance.now();const t0=lastT;let lastDraw=0;
  const frame=now=>{
   if(document.body.classList.contains("reader-open")||currentAmbiance()==="off"){stopMotif();return}
+  if(MOB&&now-lastDraw<32){liveAnim=requestAnimationFrame(frame);return}lastDraw=now;
   const dt=(now-t0)/1000,step=Math.min(2.5,(now-lastT)/16.67);lastT=now;
   pointer.x+=(pointer.tx-pointer.x)*.04;pointer.y+=(pointer.ty-pointer.y)*.04;
   const px=immersive?(pointer.x-.5)*26:0,py=immersive?(pointer.y-.5)*18:0;
@@ -974,11 +1303,13 @@ function applyBookTheme(book){
  for(const v of BOOK_THEME_VARS)root.style.removeProperty(v);
  for(const s of SECTION_COLORS)root.style.removeProperty(s.cssVar);
  const mode=currentAmbiance();applyAmbiance(mode);
- if(!book){stopMotif();return}
- let motif="dust",liveColors=["#f0dcc7","#e6d1bc"],accentForCanvas="#c15c3d";
+ const usePalette=key=>{const vars=paletteVars(key,mode);for(const[k,v]of Object.entries(vars))root.style.setProperty(k,v);root.dataset.pal=paletteKey(key);return vars};
+ delete root.dataset.pal;
+ if(!book){usePalette("");stopMotif();return}
+ let motif="dust",liveColors=["#f4d58f","#eab866"],accentForCanvas="#c15c3d";
  if(book.theme==="auto"){const auto=autoThemeFor(book);for(const[k,v]of Object.entries(auto.vars))root.style.setProperty(k,v);motif=auto.motif||"petals";liveColors=auto.live||liveColors;accentForCanvas=auto.vars["--accent"]||accentForCanvas;document.body.classList.remove("live-theme")}
- else{document.body.classList.remove("live-theme");const preset=BOOK_THEMES[book.theme||""]||BOOK_THEMES[""];for(const[k,v]of Object.entries(preset.vars))root.style.setProperty(k,v);const appTheme=document.documentElement.dataset.theme||"light";const fallback=BASE_APP_AMBIANCE[appTheme]||BASE_APP_AMBIANCE.light;const pa=PRESET_AMBIANCE[book.theme||""];motif=pa?pa.motif:fallback.motif;liveColors=pa?pa.live:fallback.live;accentForCanvas=(preset.vars&&preset.vars["--accent"])||fallback.accent}
- if(validHexColor(book.accent)){const c=validHexColor(book.accent);root.style.setProperty("--accent",c);accentForCanvas=c}
+ else{document.body.classList.remove("live-theme");const vars=usePalette(book.theme);motif=PRESET_AMBIANCE[paletteKey(book.theme)].motif;liveColors=[vars["--panel"],vars["--panel2"]];accentForCanvas=vars["--accent"]}
+ if(validHexColor(book.accent)){const c=validHexColor(book.accent);root.style.setProperty("--accent",c);root.style.setProperty("--accent-ink",readableOn(c));accentForCanvas=c}
  const sections=cleanSectionColors(book.sectionColors);
  for(const s of SECTION_COLORS)if(sections[s.key])root.style.setProperty(s.cssVar,sections[s.key]);
  root.style.setProperty("--live-a",liveColors[0]);root.style.setProperty("--live-b",liveColors[1]);
@@ -1038,7 +1369,7 @@ let writeChain = Promise.resolve();
 let pendingRaw = null;
 { const l = document.getElementById("layout"); if(l) l.style.pointerEvents = "none"; }  /* locked until the first read finishes */
 
-const NL = () => (window.Neutralino && Neutralino.storage) ? Neutralino : null;
+const NL = () => window.RJ_STORE ? {storage: window.RJ_STORE} : (window.Neutralino && Neutralino.storage) ? Neutralino : null;
 const sleepMs = ms => new Promise(r => setTimeout(r, ms));
 
 function parseState(raw){
@@ -1273,8 +1604,8 @@ function render(){
     const pct = ws.length ? Math.round(done / ws.length * 100) : 0;
     const rp = readingProgress(b);
     return `<button class="book ${book && b.id === book.id ? "active" : ""}" data-book="${esc(b.id)}">
-      <span class="edit-b" data-edit-book="${esc(b.id)}" title="Edit this book">&#9998;</span>
-      <span class="del" data-del-book="${esc(b.id)}" title="Delete this book">&#128465;</span>
+      <span class="edit-b" data-edit-book="${esc(b.id)}" title="Edit this book">${RJM?RJI.pencil:"&#9998;"}</span>
+      <span class="del" data-del-book="${esc(b.id)}" title="Delete this book">${RJM?RJI.trash:"&#128465;"}</span>
       <span class="row">${coverHtml(b)}<span>
         <span class="t"><span class="dot" style="background:${esc(b.color || COLORS[0])}"></span>${esc(b.title)}</span>
         <div class="a">${esc(b.author)}${b.genre ? " · " + esc(b.genre) : ""}</div>
@@ -1287,7 +1618,7 @@ function render(){
   const dueEl = document.getElementById("due-line");
   if(book){
     const n = dueWords(book.id).length;
-    dueEl.innerHTML = n ? `<b>${n}</b> word${n === 1 ? "" : "s"} due for review today` : "No words due for review today &#127807;";
+    dueEl.innerHTML = n ? `<b>${n}</b> word${n === 1 ? "" : "s"} due for review today` : "No words due for review today"+(RJM?"":" &#127807;");
   } else dueEl.textContent = "";
 
   list.querySelectorAll("[data-book]").forEach(el => el.addEventListener("click", e => {
@@ -1364,7 +1695,7 @@ function renderWords(words){
       <div class="w-head">
         <span class="w">${esc(w.word)}</span>
         ${w.phonetic ? `<span class="phon">${esc(w.phonetic)}</span>` : ""}
-        <button class="speak" data-speak="${esc(w.id)}" title="Hear it">&#128266;</button>
+        <button class="speak" data-speak="${esc(w.id)}" title="Hear it">${RJM?RJI.speaker:"&#128266;"}</button>
       </div>
       ${w.partOfSpeech ? `<span class="badge">${esc(w.partOfSpeech)}</span>` : ""}
       <div class="definition">${esc(w.definition)}</div>
@@ -1374,8 +1705,8 @@ function renderWords(words){
       <div class="w-foot">
         <button class="learn ${w.isLearned ? "on" : ""}" data-learn="${esc(w.id)}">
           ${w.isLearned ? "&#10003; Mastered" : "Mark mastered"}</button>
-        <button class="icon-btn" data-edit="${esc(w.id)}" title="Edit">&#9998;</button>
-        <button class="icon-btn" data-del="${esc(w.id)}" title="Delete">&#128465;</button>
+        <button class="icon-btn" data-edit="${esc(w.id)}" title="Edit">${RJM?RJI.pencil:"&#9998;"}</button>
+        <button class="icon-btn" data-del="${esc(w.id)}" title="Delete">${RJM?RJI.trash:"&#128465;"}</button>
         <span class="date">${new Date(w.createdAt).toLocaleDateString(undefined,{day:"numeric",month:"short",year:"numeric"})}</span>
       </div>
     </article>`).join("");
@@ -1486,7 +1817,7 @@ function showResult(){
     <div class="r-head">
       <span class="r-word">${esc(r.word)}</span>
       ${r.phonetic ? `<span class="phon">${esc(r.phonetic)}</span>` : ""}
-      <button class="speak" id="result-speak" title="Hear it">&#128266;</button>
+      <button class="speak" id="result-speak" title="Hear it">${RJM?RJI.speaker:"&#128266;"}</button>
     </div>
     ${defs}
     <button class="custom-toggle" id="custom-toggle">Write my own definition instead</button>
@@ -1520,8 +1851,8 @@ function showResult(){
       definition: custom || chosen.definition, example: chosen.example,
       note: document.getElementById("result-note").value.trim(),
       contextSentence: document.getElementById("result-context").value.trim(),
-      chapterIndex: readerState && readerState.book.id===book.id ? readerState.chapter : null,
-      chapterLabel: readerState && readerState.book.id===book.id ? "Section "+(readerState.chapter+1) : "",
+      chapterIndex: readerState && readerState.book.id===book.id && readerState.place ? readerState.place.f : null,
+      chapterLabel: readerState && readerState.book.id===book.id && readerState.place ? RJBook.labelAt(readerState.place) : "",
       page: Number(document.getElementById("result-page").value) > 0 ? Number(document.getElementById("result-page").value) : null,
       isLearned: false, createdAt: Date.now(), dueAt: Date.now(), intervalDays: 0, ease: 2.5, reviewCount: 0
     });
@@ -1590,7 +1921,7 @@ function previewBookTheme(){
 function renderThemePresets(){
   themeBox.innerHTML = Object.entries(BOOK_THEMES).map(([key,t]) =>
     `<button type="button" class="preset ${key === newBookTheme ? "sel" : ""}" data-theme-preset="${esc(key)}">
-      <span class="sw" style="background:${esc((t.vars && t.vars["--accent"]) || "#c15c3d")}"></span>${esc(t.name)}</button>`).join("");
+      ${key === "auto" ? '<svg class="sw-ico" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M12 2l1.9 5.6L19.5 9.5l-5.6 1.9L12 17l-1.9-5.6L4.5 9.5l5.6-1.9L12 2zM19 15l.9 2.6 2.6.9-2.6.9L19 22l-.9-2.6-2.6-.9 2.6-.9L19 15z"/></svg>' : `<span class="sw" style="background:${esc(paletteVars(key,currentAmbiance())["--accent"])}"></span>`}${esc(t.name)}</button>`).join("");
   themeBox.querySelectorAll("[data-theme-preset]").forEach(el => el.addEventListener("click", () => {
     newBookTheme = el.dataset.themePreset; renderThemePresets(); previewBookTheme();
   }));
@@ -1599,19 +1930,20 @@ function renderSectionColorPickers(){
   const box = document.getElementById("book-section-colors");
   box.innerHTML = SECTION_COLORS.map(s => {
     const v = pendingSectionColors[s.key] || "";
-    return `<div class="section-color-row">
+    return `<div class="section-color-row${v ? " is-set" : ""}">
       <span class="name">${esc(s.label)}</span>
-      <span class="state">${v ? esc(v) : "Use theme"}</span>
+      <span class="state">${v ? esc(v) : ""}</span>
       <input type="color" data-section-color="${esc(s.key)}" value="${esc(v || s.fallback)}"
         title="Pick the ${esc(s.label.toLowerCase())} colour">
-      <button type="button" class="plain" data-section-clear="${esc(s.key)}">Use theme</button>
+      <button type="button" class="plain reset" data-section-clear="${esc(s.key)}" title="Back to the book theme colour">Reset</button>
     </div>`;
   }).join("");
   box.querySelectorAll("[data-section-color]").forEach(el => el.addEventListener("input", () => {
     /* Update in place: re-rendering would replace the input mid-pick and
        close the native colour picker while choosing. */
     pendingSectionColors[el.dataset.sectionColor] = el.value;
-    el.closest(".section-color-row").querySelector(".state").textContent = el.value;
+    const row = el.closest(".section-color-row");
+    row.querySelector(".state").textContent = el.value; row.classList.add("is-set");
     previewBookTheme();
   }));
   box.querySelectorAll("[data-section-clear]").forEach(el => el.addEventListener("click", () => {
@@ -1647,6 +1979,7 @@ function openBookEditor(id){
   document.getElementById("book-epub-status").textContent = b && b.hasFile ? "EPUB imported — Read is available" : "";
   if(pendingAccent) document.getElementById("book-accent").value = pendingAccent;
   renderSwatches(); renderThemePresets(); renderSectionColorPickers(); renderCoverPreview();
+  document.getElementById("book-more").open = !!b;
   document.getElementById("book-dialog").showModal();
 }
 document.getElementById("book-title").addEventListener("input", renderCoverPreview);
@@ -1689,13 +2022,22 @@ document.getElementById("book-lookup-btn").addEventListener("click", async () =>
   if(!title){ status.textContent = "Type the book title first, then look it up."; return; }
   status.textContent = "Looking up\u2026";
   try{
-    const q = new URLSearchParams({ title, limit: "5",
-      fields: "key,title,author_name,first_publish_year,number_of_pages_median,cover_i,subject" });
-    if(author) q.set("author", author);
-    const res = await fetch("https://openlibrary.org/search.json?" + q);
-    if(!res.ok) throw new Error("lookup failed");
-    const data = await res.json();
-    const docs = (data.docs || []).filter(d => d.title);
+    const F = "key,title,author_name,first_publish_year,number_of_pages_median,cover_i,subject";
+    const words = (title + (author ? " " + author : "")).split(/\s+/).filter(Boolean);
+    const last = words.pop().replace(/[^\p{L}\p{N}'-]/gu, "");
+    const loose = words.concat(last ? [last + "*"] : []).join(" ");
+    const tries = [
+      new URLSearchParams({ title, limit: "5", fields: F, ...(author ? { author } : {}) }),
+      new URLSearchParams({ q: loose, limit: "5", fields: F })
+    ];
+    let docs = [];
+    for(const q of tries){
+      const res = await fetch("https://openlibrary.org/search.json?" + q);
+      if(!res.ok) throw new Error("lookup failed");
+      const data = await res.json();
+      docs = (data.docs || []).filter(d => d.title);
+      if(docs.length) break;
+    }
     if(!docs.length){
       status.textContent = "Not found in Open Library \u2014 just type the details manually.";
       return;
@@ -1764,7 +2106,7 @@ document.getElementById("book-epub-file").addEventListener("change",async e=>{
       document.getElementById("book-title").value=epub.title;
     if(epub.creator && !document.getElementById("book-author").value)
       document.getElementById("book-author").value=epub.creator;
-    status.textContent=file.name+" ready ("+epub.spine.length+" chapters)";
+    status.textContent=file.name+" ready";
   }catch(err){
     status.textContent=err.message==="drm"
       ? "This EPUB is DRM-locked and can't be imported"
@@ -2291,84 +2633,36 @@ async function parseEpub(buf){
   const doc=new DOMParser().parseFromString(opf,"application/xml");
   const title=(doc.querySelector("metadata title")||{}).textContent||"";
   const creator=(doc.querySelector("metadata creator")||{}).textContent||"";
-  const manifest={};
+  const manifest={}; let nav="",ncx="";  /* the two kinds of contents list */
   doc.querySelectorAll("manifest item").forEach(it=>{
-    manifest[it.getAttribute("id")]=resolvePath(base,it.getAttribute("href")); });
+    const path=resolvePath(base,it.getAttribute("href"));
+    manifest[it.getAttribute("id")]=path;
+    if(/\bnav\b/.test(it.getAttribute("properties")||"")) nav=path;
+    if(it.getAttribute("media-type")==="application/x-dtbncx+xml") ncx=path; });
   const spine=[];
   doc.querySelectorAll("spine itemref").forEach(ir=>{
     const href=manifest[ir.getAttribute("idref")];
     if(href) spine.push(href); });
-  return {entries,title:title.trim(),creator:creator.trim(),spine};
+  return {entries,title:title.trim(),creator:creator.trim(),spine,nav,ncx};
 }
 let readerState=null;
-async function openReader(book){
+async function openReader(book,target){
+  loadReaderPrefs();
   document.body.classList.add("reader-open"); stopMotif();
   const buf=await idbGet(book.id);
   if(!buf){ toast("Book file missing — re-import it from Edit book"); return; }
   try{
     const epub=await parseEpub(buf);
-    readerState={book,epub,chapter:book.readChapter||0,sentence:"",scrollTop:Number(book.readScrollTop)||0};
+    await RJBook.prepare(epub);
+    readerState={book,epub,chapter:0,sentence:""};
     document.getElementById("reader").classList.add("open"); syncReaderMode();
-    await showChapter(readerState.chapter);
+    await RJBook.start(target);
   }catch(e){
     toast(e.message==="drm" ? "This book is DRM-locked and can't be opened here"
                             : "Couldn't open this EPUB file");
   }
 }
-async function showChapter(i){
-  const {book,epub}=readerState;
-  i=Math.max(0,Math.min(i,epub.spine.length-1));
-  readerState.chapter=i;
-  const html=await entryText(epub.entries,epub.spine[i])||"<p>(empty chapter)</p>";
-  const doc=new DOMParser().parseFromString(html,"text/html");
-  doc.querySelectorAll("script,style,link,source").forEach(el=>el.remove());
-  const chapDir=epub.spine[i].includes("/")?epub.spine[i].slice(0,epub.spine[i].lastIndexOf("/")+1):"";
-  for(const img of doc.querySelectorAll("img,image")){
-    let src=img.getAttribute("src")||img.getAttribute("xlink:href")||img.getAttribute("href")||"";
-    /* Browsers prefer srcset over src, so a leftover srcset pointing at a
-       path inside the EPUB would load instead of the embedded copy below
-       and show as a broken image (Standard Ebooks title pages do this).
-       Pick the sharpest srcset candidate, then drop srcset entirely. */
-    const srcset=img.getAttribute("srcset")||"";
-    if(srcset&&!srcset.trimStart().startsWith("data:")){
-      let best="",bestScore=-1;
-      for(const cand of srcset.split(",")){
-        const parts=cand.trim().split(/\s+/);
-        if(!parts[0]) continue;
-        const score=parseFloat(parts[1])||1;
-        if(score>bestScore){ bestScore=score; best=parts[0]; }
-      }
-      if(best) src=best;
-    }
-    img.removeAttribute("srcset"); img.removeAttribute("sizes");
-    if(src.startsWith("data:")) continue;
-    /* No remote images: opening a book must not contact outside sites. */
-    if(!src||/^https?:/i.test(src)){ img.remove(); continue; }
-    const path=resolvePath(chapDir,src.split("#")[0]);
-    const bytes=await entryBytes(epub.entries,path);
-    const ext=(path.split(".").pop()||"").toLowerCase();
-    if(bytes&&IMG_MIME[ext]){
-      const url="data:"+IMG_MIME[ext]+";base64,"+bufToB64(bytes.buffer.slice(bytes.byteOffset,bytes.byteOffset+bytes.byteLength));
-      img.removeAttribute("srcset");
-      if(img.tagName.toLowerCase()==="image"){
-        const ni=doc.createElement("img"); ni.src=url;
-        const svg=img.closest("svg");
-        if(svg) svg.replaceWith(ni); else img.replaceWith(ni);
-      }else img.src=url;
-    }else img.remove();
-  }
-  const body=document.getElementById("reader-body");
-  body.innerHTML=doc.body?doc.body.innerHTML:html;
-  underlineSavedWords(body,book);
-  body.scrollTop = readerState.restoreScroll ? readerState.restoreScrollTop : (i===Number(book.readChapter||0)?Number(book.readScrollTop)||0:0);
-  readerState.restoreScroll = false;
-  document.getElementById("reader-title").textContent=book.title;
-  document.getElementById("reader-pos").textContent=
-    "Section "+(i+1)+" of "+epub.spine.length;
-  book.readChapter=i;
-  book.readScrollTop=body.scrollTop||0;
-  save();
-}
+let showChapter=()=>{};   /* chapters live in mobile-chapters.js */
 function underlineSavedWords(root,book){
   const saved=new Set(state.words.filter(w=>w.bookId===book.id)
     .map(w=>w.word.toLowerCase()));
@@ -2389,15 +2683,9 @@ function underlineSavedWords(root,book){
   }
 }
 document.getElementById("reader-close").addEventListener("click",()=>{
-  if(readerState){readerState.book.readScrollTop=document.getElementById("reader-body").scrollTop||0;save()}
+  if(readerState) RJBook.close();
   document.body.classList.remove("reader-open");
   document.getElementById("reader").classList.remove("open"); render(); });
-let readerScrollSaveTimer=null;
-document.getElementById("reader-body").addEventListener("scroll",()=>{
-  if(!readerState)return;
-  readerState.book.readScrollTop=document.getElementById("reader-body").scrollTop||0;
-  clearTimeout(readerScrollSaveTimer);readerScrollSaveTimer=setTimeout(()=>save(),700);
-},{passive:true});
 document.getElementById("reader-prev").addEventListener("click",()=>showChapter(readerState.chapter-1));
 document.getElementById("reader-next").addEventListener("click",()=>showChapter(readerState.chapter+1));
 document.getElementById("reader-body").addEventListener("click",async e=>{
@@ -2432,11 +2720,22 @@ function sentenceForRange(range,word){
   const at=text.toLowerCase().indexOf(word.toLowerCase());
   return at>=0?extractSentence(text,at+Math.floor(word.length/2)).slice(0,500):text.slice(0,500);
 }
+/* A full stop after a title ("Mr. Bennet"), an initial or before a lowercase word
+   does not end a sentence. */
+const ABBREV=/(?:^|[^\p{L}])(?:Mr|Mrs|Ms|Messrs|Mme|Mlle|Dr|Prof|Rev|Hon|St|Mt|Jr|Sr|Capt|Col|Gen|Lt|Maj|Sgt|Gov|Esq|Co|No|vs|viz|[A-HJ-Z])$/u;
 function extractSentence(text,offset){
-  let s=offset,en=offset;
-  while(s>0&&!/[.!?]/.test(text[s-1]))s--;
-  while(en<text.length&&!/[.!?]/.test(text[en]))en++;
-  return text.slice(s,Math.min(en+1,text.length)).trim().slice(0,300);
+  const marks=/[.!?…]+["'”’)\]]*/g; let start=0,end=text.length,m;
+  while((m=marks.exec(text))){
+    const next=m.index+m[0].length, after=text.slice(next,next+40);
+    if(after && !/^\s/.test(after)) continue;                      /* 3.5, e.g., "?—" */
+    if(/^\s*\p{Ll}/u.test(after)) continue;                        /* “Why?” said Mr. ... */
+    if(m[0][0]==="." && ABBREV.test(text.slice(Math.max(0,m.index-8),m.index))) continue;
+    if(next<offset) start=next; else { end=next; break; }
+  }
+  const lead=text.slice(start,end).length-text.slice(start,end).trimStart().length;
+  const sentence=text.slice(start,end).trim(), at=offset-start-lead;
+  /* very long sentences: keep the part that holds the word */
+  return sentence.length<=500 ? sentence : sentence.slice(Math.max(0,Math.min(at-250,sentence.length-500))).slice(0,500).trim();
 }
 
 
@@ -2455,6 +2754,7 @@ document.getElementById("reader-mode").addEventListener("click",()=>{
 async function showReaderDef(word,sentence){
   const def=document.getElementById("reader-def"), book=readerState.book;
   def.className="open "+readerMode();
+  const at=readerState.sourcePlace||readerState.place, spot={chapter:at.f,offset:readerState.sourcePlace?at.o:null,label:RJBook.labelAt(at)};
   const existing=state.words.find(w=>w.bookId===book.id &&
     w.word.toLowerCase()===word.toLowerCase());
   if(existing){
@@ -2506,8 +2806,8 @@ async function showReaderDef(word,sentence){
       state.words.push({id:uid("word"),bookId:book.id,word:r.word,phonetic:r.phonetic,
         audioUrl:r.audioUrl,partOfSpeech:o.partOfSpeech,definition:o.definition,
         example:o.example||"",note:"",isLearned:false,createdAt:Date.now(),
-        contextSentence:context,chapterIndex:readerState.chapter,
-        chapterLabel:"Section "+(readerState.chapter+1),page:null,
+        contextSentence:context,chapterIndex:spot.chapter,charOffset:spot.offset,
+        chapterLabel:spot.label,page:null,
         intervalDays:0,ease:2.5,reviewCount:0,dueAt:Date.now()});
       save(); def.className=readerMode();
       underlineSavedWords(document.getElementById("reader-body"),book);
@@ -2634,7 +2934,7 @@ document.getElementById("catalog-search").addEventListener("keydown",e=>{
 document.getElementById("ambiance-btn").addEventListener("click", () => {
   const next = AMBIANCE_MODES[(AMBIANCE_MODES.indexOf(currentAmbiance()) + 1) % AMBIANCE_MODES.length];
   state.ambiance = next; save(); applyBookTheme(activeBook());
-  toast(`Ambiance: ${next[0].toUpperCase() + next.slice(1)}`);
+  toast(`Ambiance: ${next === "off" ? "Normal" : next[0].toUpperCase() + next.slice(1)}`);
 });
 applyAmbiance(currentAmbiance());
 
@@ -2725,9 +3025,9 @@ applyAmbiance(currentAmbiance());
     const mastered=words.filter(w=>w.isLearned).length;
     const pct=book.totalPages&&book.currentPage?Math.round(book.currentPage/book.totalPages*100):null;
     chips.innerHTML=
-      (pct!==null?`<span class="meta-chip">&#128214; ${pct}% Read</span>`:"")+
-      `<span class="meta-chip">${words.length} Words Collected</span>`+
-      (book.genre?`<span class="meta-chip">${esc(book.genre)}</span>`:"");
+      (!RJM&&pct!==null?`<span class="meta-chip">&#128214; ${pct}% Read</span>`:"")+
+      `<span class="meta-chip">${RJM?RJI.words+" ":""}${words.length} Words Collected</span>`+
+      (!RJM&&book.genre?`<span class="meta-chip">${esc(book.genre)}</span>`:"");
     const labels={all:`All (${words.length})`,learning:`In progress (${words.length-mastered})`,learned:`Mastered (${mastered})`};
     document.querySelectorAll("#filter-tabs .chip").forEach(c=>{
       if(labels[c.dataset.filter]) c.textContent=labels[c.dataset.filter];
@@ -2842,11 +3142,16 @@ document.getElementById("split-btn").addEventListener("click", async () => {
 });
 
 (function(){
- const prefs=Object.assign({size:20,lh:1.9,width:760,underline:"learning",font:"Georgia,serif"},(state.readerPrefs||{}));
- function applyPrefs(){state.readerPrefs=prefs;const b=document.getElementById("reader-body");
+ const PAGES=["white","cream","sepia","night"];
+ const PREF_DEFAULTS={size:20,lh:1.9,width:760,underline:"learning",font:"Georgia,serif",page:"white"};
+ const prefs={...PREF_DEFAULTS};
+ /* The saved library loads after this script runs, so saved settings are read each time the reader opens. */
+ window.loadReaderPrefs=()=>{Object.assign(prefs,PREF_DEFAULTS,state.readerPrefs||{});if(!PAGES.includes(prefs.page))prefs.page="white";paintPrefs()};
+ function applyPrefs(){RJBook.keepPlace(paintPrefs);state.readerPrefs={...prefs};save()}
+ function paintPrefs(){const b=document.getElementById("reader-body");document.getElementById("reader").dataset.page=prefs.page;
   b.style.fontSize=prefs.size+"px";b.style.fontFamily=prefs.font;b.style.lineHeight=prefs.lh;
   b.style.paddingLeft=b.style.paddingRight="max(24px,calc((100vw - "+prefs.width+"px)/2))";
-  document.body.dataset.underline=prefs.underline;save();}
+  document.body.dataset.underline=prefs.underline;}
  const bar=document.getElementById("reader-bar");
  const aa=document.createElement("button");aa.className="hbtn";aa.textContent="Aa";aa.title="Reading settings";
  bar.insertBefore(aa,document.getElementById("reader-prev"));
@@ -2854,33 +3159,28 @@ document.getElementById("split-btn").addEventListener("click", async () => {
  bar.insertBefore(tocBtn,aa);
  const pop=document.createElement("div");pop.id="aa-pop";
  pop.innerHTML=`<b class="serif">Reading</b>
+ <div class="page-row" role="group" aria-label="Page colour">${PAGES.map(p=>`<button type="button" class="page-pick" data-page="${p}"><span class="pg-sw" aria-hidden="true">Aa</span><span class="pg-name">${p[0].toUpperCase()+p.slice(1)}</span></button>`).join("")}</div>
  <label>Text size <span id="aa-size-v"></span></label><input type="range" id="aa-size" min="15" max="28" step="1">
  <label>Line height</label><input type="range" id="aa-lh" min="1.35" max="2" step="0.05">
  <label>Column width</label><input type="range" id="aa-w" min="560" max="900" step="20">
  <label>Font</label><select id="aa-font"><option value="Georgia,serif">Georgia (classic serif)</option><option value="Playfair Display,Georgia,serif">Playfair Display (elegant)</option><option value="Inter,Segoe UI,sans-serif">Inter (clean sans)</option><option value="Verdana,Geneva,sans-serif">Verdana (wide, easy)</option></select><label>Saved words</label><select id="aa-u"><option value="learning">Highlight learning</option><option value="all">Show all saved</option><option value="clean">Clean page</option></select>`;
  document.getElementById("reader").appendChild(pop);
  const drawer=document.createElement("div");drawer.id="toc-drawer";
- drawer.innerHTML='<b class="serif">Contents</b><div id="toc-list"></div>';
+ 
  document.getElementById("reader").appendChild(drawer);
  const prog=document.createElement("div");prog.id="reader-progress";prog.innerHTML="<i></i>";
  document.getElementById("reader").appendChild(prog);
- function sync(){pop.querySelector("#aa-size").value=prefs.size;pop.querySelector("#aa-size-v").textContent=prefs.size+"px";
+ function sync(){pop.querySelectorAll(".page-pick").forEach(b=>b.setAttribute("aria-pressed",b.dataset.page===prefs.page));pop.querySelector("#aa-size").value=prefs.size;pop.querySelector("#aa-size-v").textContent=prefs.size+"px";
   pop.querySelector("#aa-lh").value=prefs.lh;pop.querySelector("#aa-w").value=prefs.width;pop.querySelector("#aa-u").value=prefs.underline;pop.querySelector("#aa-font").value=prefs.font;}
  aa.onclick=()=>{sync();pop.classList.toggle("open");drawer.classList.remove("open")};
+ pop.querySelectorAll(".page-pick").forEach(b=>b.onclick=()=>{prefs.page=b.dataset.page;applyPrefs();sync()});
  pop.querySelector("#aa-size").oninput=e=>{prefs.size=+e.target.value;applyPrefs();sync()};
  pop.querySelector("#aa-lh").oninput=e=>{prefs.lh=+e.target.value;applyPrefs()};
  pop.querySelector("#aa-w").oninput=e=>{prefs.width=+e.target.value;applyPrefs()};
- pop.querySelector("#aa-u").onchange=e=>{prefs.underline=e.target.value;applyPrefs();if(readerState)showChapter(readerState.chapter)};
+ pop.querySelector("#aa-u").onchange=e=>{prefs.underline=e.target.value;applyPrefs();if(RJBook.isOpen())RJBook.refresh()};
  pop.querySelector("#aa-font").onchange=e=>{prefs.font=e.target.value;applyPrefs()};
  document.addEventListener("click",e=>{if(!pop.contains(e.target)&&e.target!==aa)pop.classList.remove("open");if(!drawer.contains(e.target)&&e.target!==tocBtn)drawer.classList.remove("open")});
- tocBtn.onclick=async()=>{drawer.classList.toggle("open");pop.classList.remove("open");
-  if(!readerState)return;const list=drawer.querySelector("#toc-list");list.innerHTML="";
-  for(let i=0;i<readerState.epub.spine.length;i++){
-   const btn=document.createElement("button");btn.textContent="Section "+(i+1);
-   btn.onclick=()=>{drawer.classList.remove("open");showChapter(i)};list.appendChild(btn);
-   entryText(readerState.epub.entries,readerState.epub.spine[i]).then(html=>{
-     const m=html&&html.match(/<h[12][^>]*>([^<]{2,80})</i);
-     if(m)btn.textContent=m[1].trim();});}};
+ tocBtn.id="reader-toc";   /* filled by mobile-pages.js */
  const body=document.getElementById("reader-body");
  body.addEventListener("scroll",()=>{const max=body.scrollHeight-body.clientHeight;
   prog.querySelector("i").style.width=(max>0?body.scrollTop/max*100:0)+"%"},{passive:true});
@@ -2898,8 +3198,30 @@ document.getElementById("split-btn").addEventListener("click", async () => {
   if((e.ctrlKey||e.metaKey)&&(e.key==="="||e.key==="+")){e.preventDefault();prefs.size=Math.min(28,prefs.size+1);applyPrefs()}
   if((e.ctrlKey||e.metaKey)&&e.key==="-"){e.preventDefault();prefs.size=Math.max(15,prefs.size-1);applyPrefs()}
  },true);
- applyPrefs();
+ paintPrefs();
 })();
 </script>
+<script>/* MOBILE: floating bottom bar, icons for static buttons, status-bar colour */
+(function(){ if(!window.RJM) return;
+ var $=function(id){return document.getElementById(id)};
+ var eb=$("edit-book-btn"); if(eb) eb.innerHTML=RJI.pencil.replace('width="16"','width="15"')+" Edit book";
+ var ex=$("export-btn"); if(ex) ex.innerHTML=RJI.download+' <span class="lbl">Export</span>';
+ var m={"export-json":RJI.file,"import-json":RJI.folder,"export-md":RJI.file};
+ for(var k in m){var b=$(k); var ic=b&&b.querySelector(".ic"); if(ic) ic.innerHTML=m[k];}
+ var meta=document.querySelector('meta[name="theme-color"]');
+ var bars=window.Capacitor&&Capacitor.Plugins&&Capacitor.Plugins.SystemBars, barStyle="";
+ /* clock and battery icons: light on a dark page, dark on a light one. The open reader has its own page colour. */
+ var rd=$("reader"), reading=function(){return rd.classList.contains("open")};
+ function icons(){ var st=(reading()?rd.dataset.page==="night":document.documentElement.dataset.pal==="midnight")?"DARK":"LIGHT"; if(!bars||st===barStyle) return; barStyle=st; bars.setStyle({style:st}).catch(function(){}); }
+ function tc(){ icons(); if(!meta) return; var c=getComputedStyle(reading()?rd:document.documentElement).getPropertyValue("--bg").trim()||"#f5f0e7"; meta.setAttribute("content",c); }
+ var abt=window.applyBookTheme; if(typeof abt==="function"){ window.applyBookTheme=function(b){var r=abt.apply(this,arguments); tc(); return r;}; }
+ new MutationObserver(tc).observe(rd,{attributes:true,attributeFilter:["class","data-page"]});
+ tc();
+})();
+</script>
+<script src="mobile-chapters.js"></script>
+<script src="mobile-reader.js"></script>
+<script src="mobile-pages.js"></script>
+<script src="mobile-lexicon.js"></script>
 </body>
 </html>
