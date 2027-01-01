@@ -624,8 +624,8 @@ html body[data-ambiance="calm"]{background:
   radial-gradient(48vmax 40vmax at 96% 92%,color-mix(in srgb,var(--live-b,var(--accent)) 18%,transparent),transparent 70%),
   var(--bg)}
 html body[data-ambiance="immersive"]{background:
-  radial-gradient(60vmax 50vmax at 8% 4%,color-mix(in srgb,var(--live-a,var(--accent)) 62%,transparent),transparent 72%),
-  radial-gradient(56vmax 46vmax at 96% 92%,color-mix(in srgb,var(--live-b,var(--accent)) 56%,transparent),transparent 72%),
+  radial-gradient(60vmax 50vmax at 8% 4%,color-mix(in srgb,var(--live-a,var(--accent)) 46%,transparent),transparent 72%),
+  radial-gradient(56vmax 46vmax at 96% 92%,color-mix(in srgb,var(--live-b,var(--accent)) 42%,transparent),transparent 72%),
   radial-gradient(34vmax 30vmax at 62% 38%,color-mix(in srgb,var(--accent) 22%,transparent),transparent 70%),
   var(--bg)}
 body[data-ambiance="calm"] #live-bg{opacity:.4}
@@ -812,11 +812,19 @@ html.rj-mobile[data-pal] .book.active,html.rj-mobile[data-pal] .preset.sel{borde
 html.rj-mobile[data-pal] body[data-ambiance] .meta-chip,html.rj-mobile[data-pal] body[data-ambiance] .filter-tabs{box-shadow:none}
 html.rj-mobile[data-pal] ::placeholder{color:var(--muted);opacity:1}
 /* sort arrow drawn in the theme's own accent */
-html.rj-mobile[data-pal] body[data-ambiance] #sort{
+html.rj-mobile[data-pal] body[data-ambiance] #sort,html[data-pal] body[data-ambiance] #sort{
   background-image:linear-gradient(45deg,transparent 50%,var(--accent) 50%),linear-gradient(135deg,var(--accent) 50%,transparent 50%);
   background-size:6px 6px,6px 6px;background-position:right 20px center,right 14px center;background-repeat:no-repeat}
 /* the closed library drawer must not cast its shadow onto the page */
 html.rj-mobile[data-pal] body:not(.drawer-open) #sidebar{box-shadow:none}
+
+/* Desktop keeps its glass; only a dark theme needs its own greens and edges */
+dialog{margin:auto}
+html:not(.rj-mobile)[data-pal] body[data-ambiance="off"]:not(.reader-open){background:
+  radial-gradient(52vmax 42vmax at 8% 4%,color-mix(in srgb,var(--accent) 7%,transparent),transparent 70%),
+  radial-gradient(48vmax 40vmax at 96% 92%,color-mix(in srgb,var(--accent) 6%,transparent),transparent 70%),
+  var(--bg)}
+html:not(.rj-mobile)[data-pal="midnight"]{--green:#9eb58b;--green-ink:#242731;--g-hi:rgba(255,255,255,.13);--g-lo:rgba(255,255,255,.03);--g-edge:rgba(255,255,255,.16);--g-shadow:0 10px 34px rgba(0,0,0,.35);color-scheme:dark}
 
 /* ================= Reader page colours =================
    The reader has its own four pages and ignores the book's theme and Normal/Calm.
@@ -1117,7 +1125,7 @@ if(window.Neutralino){
     };
   }catch(e){}
 }
-const APP_VERSION = "1.6.18";
+const APP_VERSION = "1.7.0";
 const SEED = {"activeBookId":null,"books":[],"words":[]};
 const COLORS = ["#C15C3D","#7A5C3E","#4E6E5D","#46586E","#7D4E63","#9A7B2D","#5D4E7A","#8C3B2E"];
 const THEMES = ["light","sepia","dark"];
@@ -1260,7 +1268,7 @@ let liveAnim=null,currentMotifKey="",spriteCache={color:"",canvas:null};
 const pointer={tx:.5,ty:.5,x:.5,y:.5};
 window.addEventListener("pointermove",e=>{pointer.tx=e.clientX/Math.max(1,innerWidth);pointer.ty=e.clientY/Math.max(1,innerHeight)},{passive:true});
 function currentAmbiance(){const a=(typeof state!=="undefined"&&state.ambiance)||localStorage.getItem("rjAmbiance");return AMBIANCE_MODES.includes(a)?a:"calm"}
-function applyAmbiance(mode){const m=AMBIANCE_MODES.includes(mode)?mode:"calm";document.body.dataset.ambiance=m;const btn=document.getElementById("ambiance-btn");if(btn){const label=m[0].toUpperCase()+m.slice(1);const icon=RJM?(m==="off"?RJI.off:RJI.sun):(m==="immersive"?"&#10024;":m==="calm"?"&#9728;":"&#9675;");btn.innerHTML=`${icon} <span class="lbl">${label}</span>`}}
+function applyAmbiance(mode){const m=AMBIANCE_MODES.includes(mode)?mode:"calm";document.body.dataset.ambiance=m;const btn=document.getElementById("ambiance-btn");if(btn){const label=m==="off"?"Normal":m[0].toUpperCase()+m.slice(1);const icon=RJM?(m==="off"?RJI.off:RJI.sun):(m==="immersive"?"&#10024;":m==="calm"?"&#9728;":"&#9675;");btn.innerHTML=`${icon} <span class="lbl">${label}</span>`}}
 function makeGlowSprite(color){if(spriteCache.color===color&&spriteCache.canvas)return spriteCache.canvas;const s=64,c=document.createElement("canvas");c.width=s;c.height=s;const g=c.getContext("2d");const grad=g.createRadialGradient(s/2,s/2,0,s/2,s/2,s/2);grad.addColorStop(0,"rgba(255,255,255,1)");grad.addColorStop(.32,"rgba(255,255,255,.48)");grad.addColorStop(1,"rgba(255,255,255,0)");g.fillStyle=grad;g.fillRect(0,0,s,s);g.globalCompositeOperation="source-in";g.fillStyle=color;g.fillRect(0,0,s,s);spriteCache={color,canvas:c};return c}
 function stopMotif(){if(liveAnim){cancelAnimationFrame(liveAnim);liveAnim=null}currentMotifKey="";const cv=document.getElementById("live-canvas");if(cv){const ctx=cv.getContext("2d");if(ctx)ctx.clearRect(0,0,cv.width,cv.height)}}
 function sizeLiveCanvas(cv){const dpr=Math.min(window.devicePixelRatio||1,document.documentElement.classList.contains("rj-mobile")?1.25:2);cv.width=Math.round(innerWidth*dpr);cv.height=Math.round(innerHeight*dpr);cv.style.width=innerWidth+"px";cv.style.height=innerHeight+"px";const ctx=cv.getContext("2d");ctx.setTransform(dpr,0,0,dpr,0,0);return ctx}
@@ -1308,7 +1316,7 @@ function applyBookTheme(book){
  if(!book){usePalette("");stopMotif();return}
  let motif="dust",liveColors=["#f4d58f","#eab866"],accentForCanvas="#c15c3d";
  if(book.theme==="auto"){const auto=autoThemeFor(book);for(const[k,v]of Object.entries(auto.vars))root.style.setProperty(k,v);motif=auto.motif||"petals";liveColors=auto.live||liveColors;accentForCanvas=auto.vars["--accent"]||accentForCanvas;document.body.classList.remove("live-theme")}
- else{document.body.classList.remove("live-theme");const vars=usePalette(book.theme);motif=PRESET_AMBIANCE[paletteKey(book.theme)].motif;liveColors=[vars["--panel"],vars["--panel2"]];accentForCanvas=vars["--accent"]}
+ else{document.body.classList.remove("live-theme");const vars=usePalette(book.theme);const pa=PRESET_AMBIANCE[paletteKey(book.theme)];motif=pa.motif;liveColors=RJM?[vars["--panel"],vars["--panel2"]]:pa.live;accentForCanvas=vars["--accent"]}
  if(validHexColor(book.accent)){const c=validHexColor(book.accent);root.style.setProperty("--accent",c);root.style.setProperty("--accent-ink",readableOn(c));accentForCanvas=c}
  const sections=cleanSectionColors(book.sectionColors);
  for(const s of SECTION_COLORS)if(sections[s.key])root.style.setProperty(s.cssVar,sections[s.key]);
@@ -2650,7 +2658,8 @@ async function openReader(book,target){
   loadReaderPrefs();
   document.body.classList.add("reader-open"); stopMotif();
   const buf=await idbGet(book.id);
-  if(!buf){ toast("Book file missing — re-import it from Edit book"); return; }
+  const giveUp=()=>{ document.body.classList.remove("reader-open"); render(); };
+  if(!buf){ toast("Book file missing — re-import it from Edit book"); giveUp(); return; }
   try{
     const epub=await parseEpub(buf);
     await RJBook.prepare(epub);
@@ -2660,6 +2669,7 @@ async function openReader(book,target){
   }catch(e){
     toast(e.message==="drm" ? "This book is DRM-locked and can't be opened here"
                             : "Couldn't open this EPUB file");
+    document.getElementById("reader").classList.remove("open"); giveUp();
   }
 }
 let showChapter=()=>{};   /* chapters live in mobile-chapters.js */
@@ -2689,6 +2699,8 @@ document.getElementById("reader-close").addEventListener("click",()=>{
 document.getElementById("reader-prev").addEventListener("click",()=>showChapter(readerState.chapter-1));
 document.getElementById("reader-next").addEventListener("click",()=>showChapter(readerState.chapter+1));
 document.getElementById("reader-body").addEventListener("click",async e=>{
+  if(e.target.closest(".rj-next")){ showChapter(readerState.chapter+1); return; }
+  if(RJPages.closePopups(true)) return;   /* the first click only puts away an open panel */
   const selection=window.getSelection();
   let word=selection ? selection.toString().trim() : "";
   let sourceRange=null;
@@ -2707,7 +2719,9 @@ document.getElementById("reader-body").addEventListener("click",async e=>{
   }
   word=word.replace(/^-+|-+$/g,"").toLowerCase();
   if(!word||word.length<2||word.length>60) return;
-  readerState.sentence=sentenceForRange(sourceRange,word);
+  const spot=sourceRange&&RJBook.spotAt(sourceRange.startContainer,sourceRange.startOffset);
+  readerState.sourcePlace=spot?spot.place:null;
+  readerState.sentence=spot?spot.sentence:sentenceForRange(sourceRange,word);
   readerState.sourceRange=sourceRange;
   showReaderDef(word,readerState.sentence||"");
 });
@@ -3185,14 +3199,11 @@ document.getElementById("split-btn").addEventListener("click", async () => {
  body.addEventListener("scroll",()=>{const max=body.scrollHeight-body.clientHeight;
   prog.querySelector("i").style.width=(max>0?body.scrollTop/max*100:0)+"%"},{passive:true});
  document.addEventListener("keydown",e=>{
-  const readerOpen=document.getElementById("reader").classList.contains("open")||document.body.classList.contains("reader-open");
-  if(e.key==="Escape"&&readerOpen){e.preventDefault();e.stopPropagation();
-   const def=document.getElementById("reader-def");
-   if(def&&def.classList.contains("open"))def.classList.remove("open");
-   else if(pop.classList.contains("open"))pop.classList.remove("open");
-   else if(drawer.classList.contains("open"))drawer.classList.remove("open");
-   else document.getElementById("reader-close").click();return;}
-  if(!readerOpen)return;
+  const readerOpen=document.getElementById("reader").classList.contains("open");
+  if(!readerOpen||document.querySelector("dialog[open]"))return;   /* an open note handles its own keys */
+  if(e.key==="Escape"){e.preventDefault();e.stopPropagation();
+   if(!RJPages.closePopups())document.getElementById("reader-close").click();return;}
+  if(/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)&&/^Arrow/.test(e.key))return;
   if(e.key==="ArrowRight")showChapter(readerState.chapter+1);
   if(e.key==="ArrowLeft")showChapter(readerState.chapter-1);
   if((e.ctrlKey||e.metaKey)&&(e.key==="="||e.key==="+")){e.preventDefault();prefs.size=Math.min(28,prefs.size+1);applyPrefs()}
@@ -3221,6 +3232,7 @@ document.getElementById("split-btn").addEventListener("click", async () => {
 </script>
 <script src="mobile-chapters.js"></script>
 <script src="mobile-reader.js"></script>
+<script src="mobile-words.js"></script>
 <script src="mobile-pages.js"></script>
 <script src="mobile-lexicon.js"></script>
 </body>

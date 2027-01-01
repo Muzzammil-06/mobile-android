@@ -1,4 +1,4 @@
-/* Reader extras for the phone: full screen on a tap, the three-dot menu, bookmarks with notes,
+/* Reader extras: full screen on a tap (phone only), the three-dot menu, bookmarks with notes,
    and the Contents / Bookmarks panel. Loads after mobile-chapters.js and mobile-reader.js. */
 (function () {
   const $ = id => document.getElementById(id);
@@ -172,7 +172,7 @@
     drawer.replaceChildren(tabs, list);
     if (tab === "contents") {
       const rows = RJBook.rows(), now = rows.length ? RJBook.rowAt(RJBook.here()) : null;
-      if (!rows.length) list.append(make("p", { className: "toc-empty", textContent: "This book runs as one piece, without chapters. The bar at the bottom shows how much you have read." }));
+      if (!rows.length) list.append(make("p", { className: "toc-empty", textContent: "This book runs as one piece, without chapters. The reading bar still shows how much you have read." }));
       rows.forEach(r => {
         const b = make("button", { type: "button", className: "toc-row", textContent: r.title });
         b.style.paddingLeft = 14 + Math.min(r.depth, 4) * 16 + "px";
@@ -188,7 +188,7 @@
       const current = list.querySelector("[aria-current]");
       if (current) drawer.scrollTop = current.offsetTop - drawer.clientHeight / 2;
     } else {
-      if (!marks().length) list.append(make("p", { className: "toc-empty", textContent: "No bookmarks yet. Tap ⋮ while reading to add one." }));
+      if (!marks().length) list.append(make("p", { className: "toc-empty", textContent: "No bookmarks yet. Use ⋮ while reading to add one." }));
       [...marks()].sort(RJBook.cmp).forEach(m => {
         const open = make("button", { type: "button", className: "mark-open" },
           make("b", { textContent: m.label || "Bookmark" }), make("span", { className: "mark-text", textContent: m.text ? "“" + m.text + "…”" : "" }));
@@ -215,7 +215,14 @@ html.rj-native #reader-body{position:absolute;top:var(--cut,0px);left:0;right:0;
 html.rj-native #reader-pos{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;line-height:1.35}
 #reader-pos .pos-name{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--ink);font-size:13.5px}
 #reader-foot .hbtn:disabled{opacity:.35}
-html.rj-native #reader .rj-next{display:block;margin:44px auto 0;min-height:48px;max-width:100%;font-family:Inter,"Segoe UI",sans-serif;font-size:15px;line-height:1.35;padding:10px 20px;background:var(--panel2);color:var(--ink)}
+html #reader .rj-next{display:block;margin:44px auto 0;min-height:48px;max-width:100%;font-family:Inter,"Segoe UI",sans-serif;font-size:15px;line-height:1.35;padding:10px 20px;background:var(--panel2);color:var(--ink)}
+/* desktop: one bar across the top */
+html:not(.rj-native) #reader-pos{display:flex;align-items:baseline;gap:12px;min-width:0;max-width:32vw;font-size:13px;color:var(--muted);white-space:nowrap}
+html:not(.rj-native) #rj-ribbon{right:26px}
+html:not(.rj-native) #rj-menu button:hover{background:var(--inset)}
+html:not(.rj-native) #rj-note{width:min(480px,92vw);padding:24px;color:var(--ink);background:var(--pop)}
+html:not(.rj-native) #reader #toc-drawer{width:360px;padding:0 12px 24px;background:var(--pop)}
+html:not(.rj-native) #toc-drawer .toc-tabs{padding-top:16px}
 #reader-more{min-width:44px;font-size:20px;line-height:1;justify-content:center}
 #rj-menu{display:none;position:absolute;top:calc(var(--bar-h,90px) + 6px);right:10px;z-index:91;min-width:210px;padding:6px;border-radius:16px;
   background:var(--pop);color:var(--ink);border:1px solid var(--line);box-shadow:0 14px 38px rgba(0,0,0,.2)}

@@ -1,9 +1,9 @@
-/* Android/iOS: The Lexicon (a typeset collection of one book's words) and
-   Word Plate (a shareable picture of one word). Loads after mobile-reader.js. */
+/* The Lexicon (a typeset collection of one book's words) and
+   Word Plate (a shareable picture of one word). Loads after mobile-words.js. */
 (function () {
   const C = window.Capacitor, RJ = window.RJ;
-  if (!C || !C.isNativePlatform() || !RJ) return;
-  const { Filesystem, Share } = C.Plugins;
+  const native = !!(C && C.isNativePlatform && C.isNativePlatform());
+  const { Filesystem, Share } = native ? C.Plugins : {};
   const $ = id => document.getElementById(id);
   const bookColor = b => validHexColor(b.color) || "#C15C3D";
   const make = (tag, props) => Object.assign(document.createElement(tag), props);
@@ -86,6 +86,10 @@
   RJ.closeLexicon = close;
   $("lx-close").addEventListener("click", close);
   $("lx-search").addEventListener("input", draw);
+  document.addEventListener("keydown", e => {
+    if (e.key !== "Escape" || document.querySelector("dialog[open]") || $("reader").classList.contains("open") || !close()) return;
+    e.preventDefault(); e.stopPropagation(); /* Escape would also leave full screen */
+  }, true);
   lex.addEventListener("click", e => {
     const b = e.target.closest("button"); if (!b) return;
     if (b.dataset.f) { lexFilter = b.dataset.f; return draw(); }
@@ -117,13 +121,13 @@
     <div class="pl-row" data-group="format">${Object.entries(FORMATS).map(([k, f]) => `<button type="button" data-v="${k}">${f.name}</button>`).join("")}</div>
     <div class="pl-checks">${[["definition", "Definition"], ["sentence", "Sentence"], ["book", "Book and author"], ["note", "My note"], ["sign", "Signature"]]
       .map(([k, t]) => `<label><input type="checkbox" data-k="${k}"> ${t}</label>`).join("")}</div>
-    <p class="sub">Nothing leaves your phone until you choose where to share it. Long sentences are shortened.</p>
+    <p class="sub">${native ? "Nothing leaves your phone until you choose where to share it." : "The picture is saved on this computer, in your Downloads folder."} Long sentences are shortened.</p>
     <div class="pl-actions"><button type="button" class="plain" id="plate-close">Close</button>
-      <button type="button" class="save" id="plate-share">Share</button></div>`;
+      <button type="button" class="save" id="plate-share">${native ? "Share" : "Save picture"}</button></div>`;
   document.body.appendChild(plate);
   const canvas = $("plate-canvas");
   let current = null, look = { template: "paper", format: "post" }, parts = {};
-  try { Object.assign(look, JSON.parse(localStorage.getItem("rjPlate")) || {}); } catch (e) {}
+  try { Object.assign(look, JSON.parse(localStorage.getItem("rjPlate")) || {}); } catch (e) {} /* older versions */
 
   function shade(hex, k) {
     const n = parseInt(hex.slice(1).replace(/^(.)(.)(.)$/, "$1$1$2$2$3$3"), 16);
@@ -214,6 +218,7 @@
   }
   function openPlate(w) {
     current = w;
+    Object.assign(look, state.plateLook);
     /* personal notes stay off unless ticked for this plate */
     parts = { definition: true, sentence: !!w.contextSentence, book: true, note: false, sign: true };
     plate.querySelectorAll("[data-k]").forEach(box => {
@@ -228,7 +233,7 @@
     const b = e.target.closest(".pl-row button");
     if (!b) return;
     look[b.parentElement.dataset.group] = b.dataset.v;
-    localStorage.setItem("rjPlate", JSON.stringify(look));
+    state.plateLook = { ...look }; save();
     sync();
   });
   plate.addEventListener("change", e => { if (e.target.dataset.k) { parts[e.target.dataset.k] = e.target.checked; paint(); } });
@@ -238,13 +243,18 @@
     button.disabled = true;
     try {
       await paint();
-      const name = "plates/" + (current.word.replace(/[^\p{L}\p{N}-]+/gu, "-") || "word") + ".png";
+      const word = current.word.replace(/[^\p{L}\p{N}-]+/gu, "-") || "word", name = "plates/" + word + ".png";
+      if (!native) {
+        const a = make("a", { href: URL.createObjectURL(await new Promise(r => canvas.toBlob(r, "image/png"))), download: "Word plate - " + word + ".png" });
+        a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+        return toast("Picture saved to your Downloads folder");
+      }
       await Filesystem.rmdir({ path: "plates", directory: "CACHE", recursive: true }).catch(() => {});
       const { uri } = await Filesystem.writeFile({ path: name, directory: "CACHE", recursive: true,
         data: canvas.toDataURL("image/png").split(",")[1] });
       await Share.share({ files: [uri], dialogTitle: "Share word plate" });
     } catch (e) {
-      if (!/cancel/i.test(e && e.message || "")) toast("Couldn't share the picture");
+      if (!/cancel/i.test(e && e.message || "")) toast(native ? "Couldn't share the picture" : "Couldn't save the picture");
     } finally { button.disabled = false; }
   });
 
@@ -278,6 +288,12 @@
   document.head.appendChild(make("style", { textContent: `
 #lexicon{position:fixed;inset:0;z-index:70;background:var(--bg);color:var(--ink);display:none;flex-direction:column}
 #lexicon.open{display:flex}
+html:not(.rj-native) .lx-bar{padding:12px 20px}
+html:not(.rj-native) .lx-scroll{padding:0 max(24px,calc((100vw - 760px)/2)) 60px}
+html:not(.rj-native) .lx-filters{justify-content:center}
+html:not(.rj-native) .lx-filters button{flex:0 1 130px}
+html:not(.rj-native) #plate-canvas{max-height:36vh}
+html:not(.rj-native) #plate-dialog{width:min(480px,92vw);max-height:94vh;padding:22px 24px;overflow-y:auto}
 html.rj-native #toast{z-index:95}
 .lx-bar{display:flex;align-items:center;gap:10px;padding:calc(var(--safe-t) + 6px) 8px 6px;border-bottom:1px solid var(--line);font-size:17px}
 .lx-scroll{flex:1;overflow-y:auto;padding:0 20px calc(40px + var(--safe-b))}

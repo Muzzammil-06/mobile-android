@@ -11,9 +11,11 @@ Books, words and notes stay on the device. The app goes online only to look up w
 | `www/index.html` | The app itself |
 | `www/mobile-chapters.js` | Chapters, contents and the saved place in a book |
 | `www/mobile-pages.js` | Full-screen reading, bookmarks and notes |
-| `www/mobile-reader.js` | Android reader features: book files, downloads, touch lookup, review in the original line |
+| `www/mobile-words.js` | Saved words: go to passage, review in the original line |
+| `www/mobile-reader.js` | Android only: book files, downloads, touch lookup |
 | `www/mobile-lexicon.js` | The Lexicon and Word Plates |
-| `www/mobile-storage.js` | Saves the journal to a file on the phone |
+| `www/mobile-storage.js` | Android only: saves the journal to a file on the phone |
+| `tools/build-desktop.js` | Builds the desktop app's `app.html` from the same source |
 | `android/` | The Android project |
 
 ## Build it

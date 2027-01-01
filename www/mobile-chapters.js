@@ -1,4 +1,4 @@
-/* Chapters for the phone reader.
+/* Chapters for the reader.
    An EPUB is a bundle of files that often don't match its chapters. This reads the book's own
    contents list and shows one whole chapter at a time, joined across files when needed.
 
@@ -148,7 +148,10 @@
     while (level < deepest) {
       const next = rows.filter(r => r.depth === level + 1), now = rows.filter(r => r.depth <= level).length;
       const named = next.filter(r => /^chapter\b/i.test(r.title)).length;
-      if (next.length && !(total / Math.max(1, now) > 45000 || named >= next.length / 2)) break;
+      /* "I: Down the Rabbit-Hole" under the book's own title; but not "1", "2" inside Chapter One */
+      const counted = next.filter(r => /^([IVXLCDM]+|\d+)\s*([.:—–-]|$)/.test(r.title)).length;
+      const inside = rows.some(r => r.depth <= level && /^chapter\b/i.test(r.title));
+      if (next.length && !(total / Math.max(1, now) > 45000 || named >= next.length / 2 || (!inside && counted >= next.length / 2))) break;
       level++;
     }
 
@@ -333,6 +336,18 @@
     return null;
   }
   const rangeBox = (n, a, b) => { const r = document.createRange(); r.setStart(n, a); r.setEnd(n, b); return r.getBoundingClientRect(); };
+  /* the first printed character at a place or after it: the blank space that starts a file has no position */
+  function boxFrom(p) {
+    for (const { n, f, o } of allNodes()) {
+      if (f < p.f || (f === p.f && o + n.length <= p.o)) continue;
+      for (let i = f === p.f ? Math.max(0, p.o - o) : 0; i < n.length; i++) {
+        if (/\s/.test(n.data[i])) continue;
+        const b = rangeBox(n, i, i + 1);
+        if (b.height) return b;
+      }
+    }
+    return null;
+  }
   /* the first character still visible below a given height */
   function placeAtY(y) {
     const list = allNodes().filter(x => x.n.data.trim());
@@ -350,6 +365,16 @@
     while (a < n.length - 1 && /\s/.test(n.data[a])) a++;
     return { f, o: o + a };
   }
+  /* where a pressed or clicked word sits, and its sentence. Underlines and italics split the text
+     into pieces, so the sentence comes from the whole paragraph. */
+  function spotAt(node, offset) {
+    const part = node.nodeType === 3 && node.parentElement.closest(".rj-part");
+    if (!part) return null;
+    const block = node.parentElement.closest("p,li,blockquote,h1,h2,h3,h4,div");
+    const upTo = from => { const r = document.createRange(); r.setStart(from, 0); r.setEnd(node, offset); return r.toString().length; };
+    return { place: { f: +part.dataset.f, o: +part.dataset.o + upTo(part) },
+      sentence: extractSentence(block.textContent, upTo(block) + 1).replace(/\s+/g, " ") };
+  }
   function here() {
     const first = body.querySelector(".rj-part");
     if (first && body.scrollTop < 5) return { f: +first.dataset.f, o: +first.dataset.o };
@@ -359,10 +384,10 @@
     const first = allNodes().find(x => x.n.data.trim());
     /* at or before the first word: show the chapter from its very top, picture included */
     if (!middle && (!first || cmp(p, { f: first.f, o: first.o + first.n.data.search(/\S/) }) <= 0)) { body.scrollTop = 0; return; }
-    const range = rangeAt(p, 1);
-    if (!range) { body.scrollTop = 0; return; }
+    const box = boxFrom(p);
+    if (!box) { body.scrollTop = 0; return; }
     const view = body.getBoundingClientRect();
-    body.scrollTop += range.getBoundingClientRect().top - (middle ? view.top + view.height / 3 : topY() + 6);
+    body.scrollTop += box.top - (middle ? view.top + view.height / 3 : topY() + 6);
   }
 
   /* ---------------- remembering where you are ---------------- */
@@ -497,7 +522,7 @@
   }
   async function refresh() { const p = here(); if (await drawChapter(readerState.chapter)) { scrollTo(p); settle(); } }
 
-  window.RJBook = { prepare, start, goTo, openRow, openChapter, refresh, keepPlace, settle, here, placeAtY, topY, rowAt, labelAt,
+  window.RJBook = { prepare, start, goTo, openRow, openChapter, refresh, keepPlace, settle, here, placeAtY, spotAt, topY, rowAt, labelAt,
     findMark, snippet, cmp, isOpen, rows: () => M().rows, plain: () => M().plain,
     close: () => { clearTimeout(timer); settle(); turn++; drawing = false; } };
 })();
