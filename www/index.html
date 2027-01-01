@@ -1125,7 +1125,7 @@ if(window.Neutralino){
     };
   }catch(e){}
 }
-const APP_VERSION = "1.7.0";
+const APP_VERSION = "1.7.1";
 const SEED = {"activeBookId":null,"books":[],"words":[]};
 const COLORS = ["#C15C3D","#7A5C3E","#4E6E5D","#46586E","#7D4E63","#9A7B2D","#5D4E7A","#8C3B2E"];
 const THEMES = ["light","sepia","dark"];
@@ -2166,11 +2166,15 @@ document.querySelectorAll("[data-close]").forEach(el =>
   el.addEventListener("click", () => { el.closest("dialog").close();
     applyBookTheme(activeBook()); }));
 document.querySelectorAll("dialog").forEach(d=>{
+  /* Close only when a press both starts and ends on the dimmed area around the dialog. Clicks made by
+     code (opening the file picker) or by the keyboard report position 0,0, which looks like outside. */
+  const around=e=>{ const r=d.getBoundingClientRect();
+    return e.target===d&&(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom); };
+  let began=false;
+  d.addEventListener("pointerdown",e=>{ began=around(e); });
   d.addEventListener("click",e=>{
-    const r=d.getBoundingClientRect();
-    if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom){
-      d.close(); applyBookTheme(activeBook());
-    }
+    if(began&&around(e)){ d.close(); applyBookTheme(activeBook()); }
+    began=false;
   });
 });
 
