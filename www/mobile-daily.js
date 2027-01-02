@@ -14,7 +14,8 @@
   /* ---------------- choosing the words ---------------- */
   const today = () => state.daily && state.daily.day === dayKey() ? state.daily : { day: dayKey(), done: [], fresh: 0 };
   function waiting(until) {
-    const books = new Set(state.books.map(b => b.id)), done = new Set(today().done);
+    /* a word finished today is out for today only: it may well be back tomorrow */
+    const books = new Set(state.books.map(b => b.id)), done = new Set(until > endOfToday() ? [] : today().done);
     return state.words.filter(w => books.has(w.bookId) && !done.has(w.id) && (w.dueAt || 0) <= until);
   }
   /* most overdue for its gap first; then the words take turns by book */
@@ -205,7 +206,7 @@
   function note() {
     $("rem-note").textContent = Notes && reminder().on && allowed === false
       ? "Notifications are blocked. Allow them for Reading Journal in your phone's Settings."
-      : Notes ? "Only on days when words are waiting. It may come a few minutes late. Nothing leaves your phone."
+      : Notes ? "Only on days when words are waiting. To save battery, your phone may show it up to an hour later. Nothing leaves your phone."
         : "Only on days when words are waiting, and only while Reading Journal is open on this computer.";
   }
   async function openReminder() {

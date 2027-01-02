@@ -40,7 +40,7 @@
 
     <uses-permission android:name="android.permission.INTERNET" />
 
-    <!-- the daily reminder may arrive a few minutes late, so the exact-alarm permission is not needed -->
+    <!-- the daily reminder need not be on the minute (Android may hold it up to an hour), so no exact alarms -->
     <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" tools:node="remove" />
 
     <!-- lets the app find the phone's text-to-speech voice -->
