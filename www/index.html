@@ -1125,7 +1125,7 @@ if(window.Neutralino){
     };
   }catch(e){}
 }
-const APP_VERSION = "1.7.2";
+const APP_VERSION = "1.8.0";
 const SEED = {"activeBookId":null,"books":[],"words":[]};
 const COLORS = ["#C15C3D","#7A5C3E","#4E6E5D","#46586E","#7D4E63","#9A7B2D","#5D4E7A","#8C3B2E"];
 const THEMES = ["light","sepia","dark"];
@@ -1336,9 +1336,11 @@ function readingProgress(b){
   return { pct, label: `Page ${b.currentPage || 0} of ${b.totalPages} · ${pct}%` };
 }
 const DAY = 864e5;
+/* "due today" means the whole day, so a word reviewed last night is ready this morning */
+const endOfToday = () => new Date().setHours(23, 59, 59, 999);
 function dueWords(bookId){
-  const now = Date.now();
-  return bookWords(bookId).filter(w => (w.dueAt || 0) <= now)
+  const end = endOfToday();
+  return bookWords(bookId).filter(w => (w.dueAt || 0) <= end)
     .sort((a,b) => (a.isLearned - b.isLearned) || (a.dueAt - b.dueAt));
 }
 
@@ -3250,5 +3252,6 @@ document.getElementById("split-btn").addEventListener("click", async () => {
 <script src="mobile-words.js"></script>
 <script src="mobile-pages.js"></script>
 <script src="mobile-lexicon.js"></script>
+<script src="mobile-daily.js"></script>
 </body>
 </html>

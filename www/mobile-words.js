@@ -111,7 +111,7 @@
       next.type = "button"; next.className = "plain line-next"; next.textContent = "Next, without marking";
       next.addEventListener("click", () => {
         const word = state.words.find(x => x.id === w.id);
-        if (word && word.dueAt <= Date.now()) { word.dueAt = Date.now() + DAY; save(); } /* not due again today */
+        if (word && word.dueAt <= endOfToday()) { word.dueAt = Date.now() + DAY; save(); } /* not due again today */
         review.index++; renderReview();
       });
       $("review-body").append(next);
