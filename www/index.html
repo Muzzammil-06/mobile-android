@@ -215,10 +215,10 @@ dialog textarea{resize:vertical;min-height:62px}
 .rev-done .big{font-family:"Playfair Display",Georgia,serif;font-size:32px;margin-bottom:8px}
 .rev-done p{color:var(--muted);line-height:1.6}
 
-#toast{position:fixed;left:50%;bottom:30px;transform:translate(-50%,90px);background:var(--ink);color:var(--bg);
-  padding:13px 23px;border-radius:999px;font-size:14.5px;transition:transform .35s;z-index:60;
-  box-shadow:0 14px 40px rgba(0,0,0,.35);max-width:90vw;text-align:center}
-#toast.show{transform:translate(-50%,0)}
+#toast{position:fixed;left:50%;bottom:calc(30px + var(--safe-b,0px));width:max-content;transform:translate(-50%,24px);opacity:0;visibility:hidden;pointer-events:none;background:var(--ink);color:var(--bg);
+  padding:13px 23px;border-radius:999px;font-size:14.5px;transition:transform .3s,opacity .3s,visibility .3s;z-index:95;
+  box-shadow:0 14px 40px rgba(0,0,0,.35);max-width:calc(100vw - 32px);text-align:center}
+#toast.show{transform:translate(-50%,0);opacity:1;visibility:visible}
 .book .row{display:flex;gap:11px;align-items:flex-start}
 .cover{width:44px;height:62px;border-radius:6px;flex:none;object-fit:cover;border:1px solid var(--line);background:var(--panel2)}
 .cover-gen{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:5px;color:#fff;font-family:"Playfair Display",Georgia,serif}
@@ -1125,7 +1125,7 @@ if(window.Neutralino){
     };
   }catch(e){}
 }
-const APP_VERSION = "1.7.1";
+const APP_VERSION = "1.7.2";
 const SEED = {"activeBookId":null,"books":[],"words":[]};
 const COLORS = ["#C15C3D","#7A5C3E","#4E6E5D","#46586E","#7D4E63","#9A7B2D","#5D4E7A","#8C3B2E"];
 const THEMES = ["light","sepia","dark"];
@@ -1737,16 +1737,30 @@ function renderWords(words){
   }));
 }
 
+/* The dictionary's recording if there is one, otherwise (or if it won't load) a computer voice. */
+let playing = null;
 function pronounce(word, audioUrl){
-  if(audioUrl){ const a = new Audio(audioUrl); a.play().catch(() => speak(word)); }
-  else speak(word);
+  if(playing) playing.pause();
+  playing = null;
+  if(!audioUrl) return speak(word);
+  const a = playing = new Audio(audioUrl);
+  let settled = false;
+  const instead = () => {
+    if(settled) return;
+    settled = true; a.pause();
+    if(playing === a) speak(word);
+  };
+  const slow = setTimeout(instead, 4000);
+  a.addEventListener("playing", () => { settled = true; clearTimeout(slow); });
+  a.play().catch(instead);
 }
 function speak(word){
-  try{
-    speechSynthesis.cancel();
-    const u = new SpeechSynthesisUtterance(word);
-    u.lang = "en-GB"; u.rate = 0.85; speechSynthesis.speak(u);
-  }catch(e){}
+  const voice = window.Capacitor && Capacitor.Plugins && Capacitor.Plugins.Voice;   /* Android pages have no speech of their own */
+  if(voice) return voice.speak({ text: word }).catch(() => toast("This phone has no English voice to read the word"));
+  if(!window.speechSynthesis) return toast("No voice is available to read the word");
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(word);
+  u.lang = "en-GB"; u.rate = 0.85; speechSynthesis.speak(u);
 }
 
 /* ---------------- dictionary lookup ---------------- */
@@ -2679,16 +2693,17 @@ async function openReader(book,target){
 let showChapter=()=>{};   /* chapters live in mobile-chapters.js */
 function underlineSavedWords(root,book){
   const saved=new Set(state.words.filter(w=>w.bookId===book.id)
-    .map(w=>w.word.toLowerCase()));
+    .map(w=>w.word.toLowerCase().replace(/’/g,"'")));
   if(!saved.size) return;
   const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
-  const nodes=[]; while(walker.nextNode()) nodes.push(walker.currentNode);
+  const nodes=[]; while(walker.nextNode()) if(!walker.currentNode.parentElement.closest(".saved-word")) nodes.push(walker.currentNode);
+  const key=p=>p.toLowerCase().replace(/’/g,"'");
   for(const node of nodes){
-    const parts=node.textContent.split(/(\b[\w'-]+\b)/);
-    if(!parts.some(p=>saved.has(p.toLowerCase()))) continue;
+    const parts=node.textContent.split(/([\p{L}\p{M}\p{N}]+(?:['’-][\p{L}\p{M}\p{N}]+)*)/u);
+    if(!parts.some(p=>saved.has(key(p)))) continue;
     const frag=document.createDocumentFragment();
     for(const p of parts){
-      if(saved.has(p.toLowerCase())){
+      if(saved.has(key(p))){
         const u=document.createElement("u"); u.className="saved-word";
         u.textContent=p; frag.appendChild(u);
       }else frag.appendChild(document.createTextNode(p));
@@ -2812,11 +2827,7 @@ async function showReaderDef(word,sentence){
         <button class="save" id="def-save">Save to ${esc(book.title)}</button>
       </div>`;
     document.getElementById("def-close").addEventListener("click",()=>def.className=readerMode());
-    document.getElementById("def-speak").addEventListener("click",()=>{
-      if(r.audioUrl) new Audio(r.audioUrl).play().catch(()=>{});
-      else if(window.speechSynthesis){
-        const u=new SpeechSynthesisUtterance(r.word); speechSynthesis.speak(u); }
-    });
+    document.getElementById("def-speak").addEventListener("click",()=>pronounce(r.word,r.audioUrl));
     document.getElementById("def-save").addEventListener("click",()=>{
       const i=Number((def.querySelector("input[name=def-choice-r]:checked")||{}).value||0);
       const o=r.options[i]||r.options[0];
@@ -3181,7 +3192,7 @@ document.getElementById("split-btn").addEventListener("click", async () => {
  <label>Text size <span id="aa-size-v"></span></label><input type="range" id="aa-size" min="15" max="28" step="1">
  <label>Line height</label><input type="range" id="aa-lh" min="1.35" max="2" step="0.05">
  <label>Column width</label><input type="range" id="aa-w" min="560" max="900" step="20">
- <label>Font</label><select id="aa-font"><option value="Georgia,serif">Georgia (classic serif)</option><option value="Playfair Display,Georgia,serif">Playfair Display (elegant)</option><option value="Inter,Segoe UI,sans-serif">Inter (clean sans)</option><option value="Verdana,Geneva,sans-serif">Verdana (wide, easy)</option></select><label>Saved words</label><select id="aa-u"><option value="learning">Highlight learning</option><option value="all">Show all saved</option><option value="clean">Clean page</option></select>`;
+ <label>Font</label><select id="aa-font"><option value="Georgia,serif">Georgia (classic serif)</option><option value="Playfair Display,Georgia,serif">Playfair Display (elegant)</option><option value="Inter,Segoe UI,sans-serif">Inter (clean sans)</option><option value="Verdana,Geneva,sans-serif">Verdana (wide, easy)</option></select><label>Saved words</label><select id="aa-u"><option value="learning">Highlight learning</option><option value="all">Show all saved</option><option value="clean">Clean page (no underlines)</option></select>`;
  document.getElementById("reader").appendChild(pop);
  const drawer=document.createElement("div");drawer.id="toc-drawer";
  
