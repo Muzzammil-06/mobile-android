@@ -74,7 +74,7 @@
       await promote(tmp, path(key));
       if (!book) {
         book = { id: key, title: btn.dataset.catTitle, author: btn.dataset.catAuthor, genre: "Classic",
-          color: "#C15C3D", theme: "auto", accent: "", sectionColors: {}, cover: coverUrl(id),
+          theme: "auto", cover: coverUrl(id),
           summary: btn.dataset.catSummary || "", totalPages: null, currentPage: null,
           createdAt: Date.now(), readChapter: 0, gutenbergId: id };
         state.books.push(book);

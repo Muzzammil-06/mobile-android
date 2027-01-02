@@ -180,9 +180,6 @@ dialog input[type=text],dialog input[type=password],dialog textarea,dialog selec
   border-radius:11px;padding:11px 13px;font-size:15px;outline:none}
 dialog textarea{resize:vertical;min-height:62px}
 .d-actions{display:flex;gap:10px;justify-content:flex-end;margin-top:22px}
-.swatches{display:flex;gap:9px;margin-top:4px;flex-wrap:wrap}
-.swatch{width:34px;height:34px;border-radius:50%;border:3px solid transparent;cursor:pointer}
-.swatch.sel{border-color:var(--ink)}
 .export-opt{display:flex;gap:14px;align-items:center;width:100%;text-align:left;background:var(--panel2);
   border:1px solid var(--line);border-radius:14px;padding:15px 16px;margin-top:11px}
 .export-opt:hover{border-color:var(--accent)}
@@ -252,10 +249,6 @@ dialog input[type=color]{width:52px;height:38px;border:1px solid var(--line);bor
 .cover-row{display:flex;gap:12px;align-items:center;margin-top:4px}
 .cover-row .cover{width:52px;height:74px}
 .cover-row .acts{display:flex;flex-direction:column;gap:7px;align-items:flex-start}
-.section-color-row{display:flex;align-items:center;gap:10px;margin-top:8px}
-.section-color-row .name{flex:1;font-size:14px}
-.section-color-row .state{font-size:12px;color:var(--muted);min-width:64px;text-align:right}
-.section-color-row .plain{padding:7px 12px;font-size:13px}
 #save-state{color:var(--green);font-weight:600}
 .rev-due{font-size:12.5px;color:var(--muted)}
 .rev-due b{color:var(--accent)}
@@ -704,13 +697,6 @@ html.rj-mobile body[data-ambiance] .meta-chip{background:color-mix(in srgb,var(-
 #book-dialog details.more-opts>summary::-webkit-details-marker{display:none}
 #book-dialog details.more-opts>summary::after{content:"";width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);margin-right:4px;transition:transform .2s}
 #book-dialog details.more-opts[open]>summary::after{transform:rotate(-135deg)}
-.section-color-row{flex-wrap:nowrap;white-space:nowrap}
-.section-color-row .state:empty{display:none}
-.section-color-row .state{min-width:0}
-.section-color-row .reset{visibility:hidden;padding:5px 10px;font-size:12px;min-height:0}
-.section-color-row.is-set .reset{visibility:visible}
-#book-swatches{display:grid;grid-template-columns:repeat(8,1fr);gap:6px}
-#book-swatches .swatch{width:100%;max-width:34px;height:auto;aspect-ratio:1}
 .preset{border:1.5px solid color-mix(in srgb,var(--line) 45%,transparent)}
 .preset.sel{border-color:var(--accent)}
 .preset .sw-ico{flex:none;color:var(--accent)}
@@ -989,12 +975,6 @@ html:not(.rj-mobile)[data-pal="midnight"]{--green:#9eb58b;--green-ink:#242731;--
     <label>Summary (optional, for the auto theme)</label>
     <textarea id="book-summary" rows="3" placeholder="Filled automatically by lookup, or type your own"></textarea>
     <label>Book theme</label><div class="theme-presets" id="book-themes"></div>
-    <label>Custom accent colour (optional)</label>
-    <div class="cover-row"><input type="color" id="book-accent" value="#c15c3d">
-      <button type="button" class="plain" id="book-accent-clear">Use theme accent</button></div>
-    <label>Section colours (optional)</label>
-    <div class="sub">Pick a colour for any section, or leave it to follow the book theme above.</div>
-    <div id="book-section-colors"></div>
     <label>Cover</label>
     <div class="cover-row"><div id="book-cover-preview"></div>
       <div class="acts">
@@ -1002,7 +982,6 @@ html:not(.rj-mobile)[data-pal="midnight"]{--green:#9eb58b;--green-ink:#242731;--
         <button type="button" class="plain" id="book-cover-remove">Remove cover</button>
       </div></div>
     <input type="file" id="book-cover-file" accept="image/*" hidden>
-    <label>Spine / dot colour</label><div class="swatches" id="book-swatches"></div>
   </details>
   <div class="d-actions">
     <button class="plain" data-close>Cancel</button>
@@ -1125,9 +1104,8 @@ if(window.Neutralino){
     };
   }catch(e){}
 }
-const APP_VERSION = "1.8.1";
+const APP_VERSION = "1.8.2";
 const SEED = {"activeBookId":null,"books":[],"words":[]};
-const COLORS = ["#C15C3D","#7A5C3E","#4E6E5D","#46586E","#7D4E63","#9A7B2D","#5D4E7A","#8C3B2E"];
 const THEMES = ["light","sepia","dark"];
 const BOOK_THEMES = {
   "auto":{ name:"Auto (from book)", vars:{} },
@@ -1165,7 +1143,7 @@ function paletteVars(theme,mode){
   vars["--input"] = vars["--panel"];
   return vars;
 }
-/* Button text for a colour the reader picked: the lighter or darker option, whichever reads better. */
+/* Text on a coloured cover: the lighter or darker option, whichever reads better. */
 function readableOn(hex){
   const h = hex.length === 4 ? hex.replace(/[0-9a-f]/gi,"$&$&") : hex;
   const [r,g,b] = [1,3,5].map(i => parseInt(h.slice(i,i+2),16)/255).map(v => v <= .04045 ? v/12.92 : ((v+.055)/1.055)**2.4);
@@ -1173,35 +1151,11 @@ function readableOn(hex){
   return 1.03/(l+.05) >= (l+.05)/.065 ? "#fcfaf6" : "#211f24";
 }
 const BOOK_THEME_VARS = ["--bg","--panel","--panel2","--ink","--muted","--line","--accent","--accent-ink","--input"];
-/* Optional per-section colours, layered over the preset + custom accent.
-   A section left unset keeps the preset/base theme colour: sidebar, header
-   and cards fall back to --panel in CSS, background to the preset --bg. */
-const SECTION_COLORS = [
-  { key:"background", label:"Background",       cssVar:"--bg",      fallback:"#faf7f1" },
-  { key:"sidebar",    label:"Sidebar",          cssVar:"--sidebar", fallback:"#ffffff" },
-  { key:"header",     label:"Header (top bar)", cssVar:"--header",  fallback:"#ffffff" },
-  { key:"cards",      label:"Cards / panels",   cssVar:"--card",    fallback:"#ffffff" }
-];
-function validHexColor(v){
-  return typeof v === "string" && /^#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{6})$/.test(v) ? v.toLowerCase() : "";
-}
-function cleanSectionColors(raw){
-  const out = {};
-  if(raw && typeof raw === "object" && !Array.isArray(raw)){
-    for(const s of SECTION_COLORS){
-      const v = validHexColor(raw[s.key]);
-      if(v) out[s.key] = v;
-    }
-  }
-  return out;
-}
 function normalizeState(s){
   if(!s || !Array.isArray(s.books) || !Array.isArray(s.words)) return s;
   for(const b of s.books){
     if(b.theme !== "auto" && !(b.theme in BOOK_THEMES)) b.theme = "";
     if(typeof b.summary !== "string") b.summary = "";
-    b.accent = validHexColor(b.accent);
-    b.sectionColors = cleanSectionColors(b.sectionColors);
     if(typeof b.cover !== "string") b.cover = "";
     b.totalPages = Number(b.totalPages) > 0 ? Number(b.totalPages) : null;
     b.currentPage = Number(b.currentPage) > 0 ? Number(b.currentPage) : 0;
@@ -1220,7 +1174,7 @@ function normalizeState(s){
 }
 
 /* Auto live theme: mood families matched against summary/genre/title.
-   Generated locally; no AI service. Manual presets/pickers still override. */
+   Generated locally; no AI service. A theme picked by hand still overrides. */
 const MOODS = [
  {keys:["sea","ocean","ship","sailor","island","wave","tide","harbour","harbor","voyage"],
   vars:{"--bg":"#e8f0f2","--panel":"#f7fbfc","--panel2":"#d8e6ea","--line":"#bcd2da","--accent":"#2e6b7a","--input":"#ffffff"},live:["#bcd9e2","#e6f2f0"],motif:"waves"},
@@ -1241,6 +1195,8 @@ const MOODS = [
  {keys:["space","star","planet","future","robot","science","alien","galaxy"],
   vars:{"--bg":"#e9edf5","--panel":"#f7f9fd","--panel2":"#d3dcee","--line":"#b3c2dc","--accent":"#33549e","--input":"#ffffff"},live:["#b8c9e8","#dde6f5"],motif:"stars"}
 ];
+const hslHex = (h,s,l) => "#" + [0,8,4].map(n => { const k=(n+h/30)%12;
+  return Math.round(255*(l-s*Math.min(l,1-l)*Math.max(-1,Math.min(k-3,9-k,1)))).toString(16).padStart(2,"0"); }).join("");
 function autoThemeFor(book){
   const text = ((book.summary||"")+" "+(book.genre||"")+" "+(book.title||"")).toLowerCase();
   let best=null,bestScore=0;
@@ -1254,7 +1210,7 @@ function autoThemeFor(book){
   let hash=0; const t=book.title||"book";
   for(let i=0;i<t.length;i++) hash=(hash*31+t.charCodeAt(i))>>>0;
   const hue=hash%360;
-  return {vars:{"--bg":`hsl(${hue} 45% 94%)`,"--panel":`hsl(${hue} 60% 98%)`,
+  return {tint:hslHex(hue,.45,.38),vars:{"--bg":`hsl(${hue} 45% 94%)`,"--panel":`hsl(${hue} 60% 98%)`,
     "--panel2":`hsl(${hue} 40% 89%)`,"--line":`hsl(${hue} 35% 80%)`,
     "--accent":`hsl(${hue} 45% 38%)`,"--input":"#ffffff"},
     live:[`hsl(${hue} 55% 85%)`,`hsl(${(hue+40)%360} 55% 90%)`]};
@@ -1306,10 +1262,16 @@ function startMotif(motif,accent,mode){
  };
  liveAnim=requestAnimationFrame(frame);
 }
+/* One colour for a book's dot, side line, plain cover and Lexicon: the accent of its theme.
+   Midnight's gold is too pale to show on light pages, so it has a deeper one here. */
+function bookTint(book){
+  if(book.theme === "auto"){ const auto = autoThemeFor(book); return auto.tint || auto.vars["--accent"]; }
+  const key = paletteKey(book.theme);
+  return key === "midnight" ? "#9a7a2c" : PALETTES[key].normal.split(" ")[5];
+}
 function applyBookTheme(book){
  const root=document.documentElement;
  for(const v of BOOK_THEME_VARS)root.style.removeProperty(v);
- for(const s of SECTION_COLORS)root.style.removeProperty(s.cssVar);
  const mode=currentAmbiance();applyAmbiance(mode);
  const usePalette=key=>{const vars=paletteVars(key,mode);for(const[k,v]of Object.entries(vars))root.style.setProperty(k,v);root.dataset.pal=paletteKey(key);return vars};
  delete root.dataset.pal;
@@ -1317,9 +1279,6 @@ function applyBookTheme(book){
  let motif="dust",liveColors=["#f4d58f","#eab866"],accentForCanvas="#c15c3d";
  if(book.theme==="auto"){const auto=autoThemeFor(book);for(const[k,v]of Object.entries(auto.vars))root.style.setProperty(k,v);motif=auto.motif||"petals";liveColors=auto.live||liveColors;accentForCanvas=auto.vars["--accent"]||accentForCanvas;document.body.classList.remove("live-theme")}
  else{document.body.classList.remove("live-theme");const vars=usePalette(book.theme);const pa=PRESET_AMBIANCE[paletteKey(book.theme)];motif=pa.motif;liveColors=RJM?[vars["--panel"],vars["--panel2"]]:pa.live;accentForCanvas=vars["--accent"]}
- if(validHexColor(book.accent)){const c=validHexColor(book.accent);root.style.setProperty("--accent",c);root.style.setProperty("--accent-ink",readableOn(c));accentForCanvas=c}
- const sections=cleanSectionColors(book.sectionColors);
- for(const s of SECTION_COLORS)if(sections[s.key])root.style.setProperty(s.cssVar,sections[s.key]);
  root.style.setProperty("--live-a",liveColors[0]);root.style.setProperty("--live-b",liveColors[1]);
  if(mode==="off"||document.body.classList.contains("reader-open"))stopMotif();else startMotif(motif,accentForCanvas,mode);
 }
@@ -1328,7 +1287,8 @@ function cleanQuote(s){return String(s||"").trim().replace(/^[“”"'‘’]+|[
 
 function coverHtml(b){
   if(b.cover) return `<img class="cover" src="${esc(b.cover)}" alt="">`;
-  return `<div class="cover cover-gen" style="background:${esc(b.color || COLORS[0])}"><b>${esc(b.title)}</b>${b.author ? `<span>${esc(b.author)}</span>` : ""}</div>`;
+  const tint = bookTint(b);
+  return `<div class="cover cover-gen" style="background:${tint};color:${readableOn(tint)}"><b>${esc(b.title)}</b>${b.author ? `<span>${esc(b.author)}</span>` : ""}</div>`;
 }
 function readingProgress(b){
   if(!b.totalPages) return null;
@@ -1348,7 +1308,6 @@ let state = JSON.parse(JSON.stringify(SEED));
 let filter = "all";
 let lookupResult = null;
 let editingWordId = null;
-let newBookColor = COLORS[0];
 let confirmAction = null;
 let review = null;
 
@@ -1617,7 +1576,7 @@ function render(){
       <span class="edit-b" data-edit-book="${esc(b.id)}" title="Edit this book">${RJM?RJI.pencil:"&#9998;"}</span>
       <span class="del" data-del-book="${esc(b.id)}" title="Delete this book">${RJM?RJI.trash:"&#128465;"}</span>
       <span class="row">${coverHtml(b)}<span>
-        <span class="t"><span class="dot" style="background:${esc(b.color || COLORS[0])}"></span>${esc(b.title)}</span>
+        <span class="t"><span class="dot" style="background:${bookTint(b)}"></span>${esc(b.title)}</span>
         <div class="a">${esc(b.author)}${b.genre ? " · " + esc(b.genre) : ""}</div>
       </span></span>
       ${rp ? `<div class="readmeta">${esc(rp.label)}</div><div class="readbar"><i style="width:${rp.pct}%"></i></div>` : ""}
@@ -1667,7 +1626,7 @@ function render(){
       `<div id="empty">Add a book from the library panel to start collecting words.</div>`;
     return;
   }
-  document.getElementById("book-head").style.borderLeftColor = book.accent || book.color || COLORS[0];
+  document.getElementById("book-head").style.borderLeftColor = bookTint(book);
   document.getElementById("book-cover").innerHTML = coverHtml(book);
   document.getElementById("edit-book-btn").style.display = "";
   const rp = readingProgress(book), prog = document.getElementById("book-progress");
@@ -1921,23 +1880,13 @@ document.getElementById("word-save").addEventListener("click", () => {
   save(); document.getElementById("word-dialog").close(); render();
 });
 
-const swatchBox = document.getElementById("book-swatches");
-function renderSwatches(){
-  swatchBox.innerHTML = COLORS.map(c =>
-    `<button type="button" class="swatch ${c === newBookColor ? "sel" : ""}" data-color="${c}" style="background:${c}"></button>`).join("");
-  swatchBox.querySelectorAll(".swatch").forEach(el => el.addEventListener("click", () => {
-    newBookColor = el.dataset.color; renderSwatches(); renderCoverPreview();
-  }));
-}
-let editingBookId = null, newBookTheme = "warm-cream", pendingCover = "", pendingAccent = "";
-let pendingSectionColors = {};
+let editingBookId = null, newBookTheme = "warm-cream", pendingCover = "";
 let pendingEpub = null;
 const themeBox = document.getElementById("book-themes");
 
 function previewBookTheme(){
   const b=editingBookId?state.books.find(x=>x.id===editingBookId):activeBook();
-  applyBookTheme({...(b||{}),theme:newBookTheme,accent:pendingAccent,
-    sectionColors:pendingSectionColors,
+  applyBookTheme({...(b||{}),theme:newBookTheme,
     summary:document.getElementById("book-summary").value,
     genre:document.getElementById("book-genre").value,
     title:document.getElementById("book-title").value});
@@ -1947,39 +1896,15 @@ function renderThemePresets(){
     `<button type="button" class="preset ${key === newBookTheme ? "sel" : ""}" data-theme-preset="${esc(key)}">
       ${key === "auto" ? '<svg class="sw-ico" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M12 2l1.9 5.6L19.5 9.5l-5.6 1.9L12 17l-1.9-5.6L4.5 9.5l5.6-1.9L12 2zM19 15l.9 2.6 2.6.9-2.6.9L19 22l-.9-2.6-2.6-.9 2.6-.9L19 15z"/></svg>' : `<span class="sw" style="background:${esc(paletteVars(key,currentAmbiance())["--accent"])}"></span>`}${esc(t.name)}</button>`).join("");
   themeBox.querySelectorAll("[data-theme-preset]").forEach(el => el.addEventListener("click", () => {
-    newBookTheme = el.dataset.themePreset; renderThemePresets(); previewBookTheme();
-  }));
-}
-function renderSectionColorPickers(){
-  const box = document.getElementById("book-section-colors");
-  box.innerHTML = SECTION_COLORS.map(s => {
-    const v = pendingSectionColors[s.key] || "";
-    return `<div class="section-color-row${v ? " is-set" : ""}">
-      <span class="name">${esc(s.label)}</span>
-      <span class="state">${v ? esc(v) : ""}</span>
-      <input type="color" data-section-color="${esc(s.key)}" value="${esc(v || s.fallback)}"
-        title="Pick the ${esc(s.label.toLowerCase())} colour">
-      <button type="button" class="plain reset" data-section-clear="${esc(s.key)}" title="Back to the book theme colour">Reset</button>
-    </div>`;
-  }).join("");
-  box.querySelectorAll("[data-section-color]").forEach(el => el.addEventListener("input", () => {
-    /* Update in place: re-rendering would replace the input mid-pick and
-       close the native colour picker while choosing. */
-    pendingSectionColors[el.dataset.sectionColor] = el.value;
-    const row = el.closest(".section-color-row");
-    row.querySelector(".state").textContent = el.value; row.classList.add("is-set");
-    previewBookTheme();
-  }));
-  box.querySelectorAll("[data-section-clear]").forEach(el => el.addEventListener("click", () => {
-    delete pendingSectionColors[el.dataset.sectionClear];
-    renderSectionColorPickers(); previewBookTheme();
+    newBookTheme = el.dataset.themePreset; renderThemePresets(); previewBookTheme(); renderCoverPreview();
   }));
 }
 function renderCoverPreview(){
   const title = document.getElementById("book-title").value.trim() || "Untitled";
   const author = document.getElementById("book-author").value.trim();
   document.getElementById("book-cover-preview").innerHTML =
-    coverHtml({ title, author, color: newBookColor, cover: pendingCover });
+    coverHtml({ title, author, cover: pendingCover, theme: newBookTheme,
+      genre: document.getElementById("book-genre").value, summary: document.getElementById("book-summary").value });
 }
 function openBookEditor(id){
   editingBookId = id;
@@ -1994,22 +1919,16 @@ function openBookEditor(id){
   document.getElementById("book-lookup-status").textContent = "";
   document.getElementById("book-current-page").value = b && b.currentPage ? b.currentPage : "";
   document.getElementById("book-total-pages").value = b && b.totalPages ? b.totalPages : "";
-  newBookColor = b ? (b.color || COLORS[0]) : COLORS[0];
   newBookTheme = b ? (b.theme || "") : "auto";
   pendingCover = b ? (b.cover || "") : "";
-  pendingAccent = b ? (b.accent || "") : "";
-  pendingSectionColors = cleanSectionColors(b ? b.sectionColors : null);
   pendingEpub = null;
   document.getElementById("book-epub-status").textContent = b && b.hasFile ? "EPUB imported — Read is available" : "";
-  if(pendingAccent) document.getElementById("book-accent").value = pendingAccent;
-  renderSwatches(); renderThemePresets(); renderSectionColorPickers(); renderCoverPreview();
+  renderThemePresets(); renderCoverPreview();
   document.getElementById("book-more").open = !!b;
   document.getElementById("book-dialog").showModal();
 }
 document.getElementById("book-title").addEventListener("input", renderCoverPreview);
 document.getElementById("book-author").addEventListener("input", renderCoverPreview);
-document.getElementById("book-accent").addEventListener("input", e => { pendingAccent = e.target.value; previewBookTheme(); });
-document.getElementById("book-accent-clear").addEventListener("click", () => { pendingAccent = ""; previewBookTheme(); toast("Theme accent will be used"); });
 document.getElementById("book-cover-btn").addEventListener("click", () =>
   document.getElementById("book-cover-file").click());
 document.getElementById("book-cover-remove").addEventListener("click", () => { pendingCover = ""; renderCoverPreview(); });
@@ -2149,8 +2068,7 @@ document.getElementById("book-save").addEventListener("click", async () => {
     author: document.getElementById("book-author").value.trim(),
     genre: document.getElementById("book-genre").value.trim(),
     summary: document.getElementById("book-summary").value.trim(),
-    color: newBookColor, theme: newBookTheme, accent: pendingAccent,
-    sectionColors: cleanSectionColors(pendingSectionColors),
+    theme: newBookTheme,
     cover: pendingCover, totalPages, currentPage };
   if(editingBookId){
     Object.assign(state.books.find(b => b.id === editingBookId), fields);
@@ -2915,7 +2833,7 @@ async function addCatalogBook(btn){
       buf=await res.arrayBuffer();
     }
     const book={id:uid("book"),title:btn.dataset.catTitle,author:btn.dataset.catAuthor,
-      genre:"Classic",color:"#C15C3D",theme:"auto",accent:"",sectionColors:{},
+      genre:"Classic",theme:"auto",
       cover:btn.dataset.catCover,summary:btn.dataset.catSummary||"",
       totalPages:null,currentPage:null,createdAt:Date.now(),readChapter:0,hasFile:true};
     state.books.push(book); state.activeBookId=book.id;

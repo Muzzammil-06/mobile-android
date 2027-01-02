@@ -5,7 +5,7 @@
   const native = !!(C && C.isNativePlatform && C.isNativePlatform());
   const { Filesystem, Share } = native ? C.Plugins : {};
   const $ = id => document.getElementById(id);
-  const bookColor = b => validHexColor(b.color) || "#C15C3D";
+  const bookColor = bookTint;
   const make = (tag, props) => Object.assign(document.createElement(tag), props);
 
   /* ================= The Lexicon ================= */
